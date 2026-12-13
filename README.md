@@ -1,7 +1,7 @@
 # Hands Ready
 
 A browser-based developer toolbox built with React + TypeScript + Vite + Tailwind CSS.
-All tools run entirely in the browser — no backend required. Routes are prerendered to static HTML and deployed to Cloudflare Workers Assets.
+All tools run entirely in the browser; the only server-side piece is a single time API route (`/api/time`) used by the Beijing Time tool. Routes are prerendered to static HTML and deployed to Cloudflare Workers Assets.
 
 ## Tools
 
@@ -29,6 +29,7 @@ All tools run entirely in the browser — no backend required. Routes are preren
 | Others | Noise Meter | `/tool/noise-meter` | Detect ambient noise level in decibels using microphone |
 | Others | Fuel Cost Calculator | `/tool/fuel-cost-calc` | Calculate vehicle fuel/electricity cost per kilometer |
 | Others | License Plate Simulator | `/tool/license-plate` | Generate simulated license plate numbers for testing and demo |
+| Others | Beijing Time | `/tool/beijing-time` | Show the current Beijing time (UTC+8) with second and millisecond precision |
 
 ## Reference
 
@@ -61,6 +62,8 @@ pnpm deploy   # build + deploy dist/ assets to Cloudflare Workers
 
 The build emits a static HTML file per route under `dist/`, plus `sitemap.xml` and `robots.txt`. Cloudflare serves missing routes as 404s; client-side React hydrates each prerendered page for tool interactions.
 
+`wrangler.jsonc` points `main` at `worker/index.ts`, so `wrangler deploy` bundles that Worker and uploads `dist/` as static assets. The Worker only answers `/api/time` (millisecond server timestamp) and forwards everything else to the asset binding. `vite.config.ts` no longer uses `@cloudflare/vite-plugin` — it force-splits the build output into `dist/client`, which conflicts with the prerender script; a small dev middleware serves `/api/time` during `pnpm dev` instead.
+
 ## Project Structure
 
 ```
@@ -80,6 +83,8 @@ src/
     toolData.ts         # tool registry (name/path/description, grouped)
     referenceData.ts    # external reference links
   lib/ / services/ / types/
+worker/
+  index.ts              # tiny Worker: /api/time, everything else -> static assets
 ```
 
 ## Tech Stack

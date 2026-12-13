@@ -12,6 +12,11 @@ Tailwind CSS 4, client-side interactive tools with build-time route prerendering
 deployed to Cloudflare Workers as static Assets (`wrangler.jsonc` uses 404 handling).
 Package manager: **pnpm**.
 
+The only server-side code is `worker/index.ts`: it answers `GET /api/time` with a
+millisecond timestamp and forwards every other request to the `ASSETS` binding.
+`wrangler deploy` bundles it; Vite builds only the static site (a dev middleware in
+`vite.config.ts` fakes `/api/time` for `pnpm dev`).
+
 ## Commands
 
 ```bash
@@ -30,6 +35,8 @@ Always verify with `pnpm run build` after changing code.
 src/
   App.tsx               # all routes, all pages lazy-loaded via Suspense + PageSkeleton
   ssr.tsx               # build-time route renderer and per-route SEO metadata
+worker/
+  index.ts              # /api/time only; all other paths forwarded to static assets
 scripts/
   prerender.mjs         # writes route HTML, sitemap.xml and robots.txt after Vite builds
   components/Layout/    # AppLayout (h-screen flex, Sidebar + main Outlet), Sidebar, Footer
@@ -64,6 +71,9 @@ Same applies to reference pages: component in `src/pages/reference/`, route in
 - File upload pattern: hidden `<input type="file">` + drag & drop overlay
   (see `Base64.tsx`, `MarkdownPreview.tsx`); reset input value after handling.
 - Notify via `toast.success/error` from `@/lib/toast`, not `alert`.
+- Time-dependent pages (e.g. `BeijingTime.tsx`): prerendering bakes the build machine's
+  clock into the HTML, so render a placeholder (`--:--:--`) and only compute the current
+  time inside `useEffect`. Never call `Date.now()`/`performance` during render.
 - Icons from `lucide-react`. Markdown rendering via `react-markdown` + `remark-gfm`.
 - Keep UI consistent with existing tools: `text-3xl font-bold` page title,
   gray/white Tailwind palette, responsive `grid lg:grid-cols-2` layouts.

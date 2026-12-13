@@ -1,13 +1,25 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 
-import { cloudflare } from "@cloudflare/vite-plugin";
+// The site is built as plain static assets; the single API route (`/api/time`)
+// lives in `worker/index.ts` and is bundled by `wrangler deploy`. Serving it from
+// the Vite dev server keeps the tool usable in development.
+const timeApiDevPlugin = (): Plugin => ({
+  name: 'hands-ready-time-api',
+  configureServer(server) {
+    server.middlewares.use('/api/time', (_req, res) => {
+      res.setHeader('Content-Type', 'application/json; charset=utf-8')
+      res.setHeader('Cache-Control', 'no-store')
+      res.end(JSON.stringify({ timestamp: Date.now() }))
+    })
+  },
+})
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), cloudflare()],
+  plugins: [react(), tailwindcss(), timeApiDevPlugin()],
   optimizeDeps: {
     include: ['react18-json-view'],
   },

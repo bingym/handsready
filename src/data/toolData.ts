@@ -36,6 +36,7 @@ export const toolData: FuncGroup[] = [
       { Name: 'Noise Meter', Path: '/tool/noise-meter', Description: 'Detect ambient noise level in decibels using microphone' },
       { Name: 'Fuel Cost Calculator', Path: '/tool/fuel-cost-calc', Description: 'Calculate vehicle fuel/electricity cost per kilometer' },
       { Name: 'License Plate Simulator', Path: '/tool/license-plate', Description: 'Generate simulated license plate numbers for testing and demo' },
+      { Name: 'Beijing Time', Path: '/tool/beijing-time', Description: 'Show the current Beijing time (UTC+8) with second and millisecond precision' },
     ],
   },
 ];

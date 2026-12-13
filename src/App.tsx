@@ -35,6 +35,7 @@ const NoiseMeter = lazy(() => import('./pages/tool/NoiseMeter').then(m => ({ def
 const FuelCostCalc = lazy(() => import('./pages/tool/FuelCostCalc').then(m => ({ default: m.FuelCostCalc })));
 const LicensePlate = lazy(() => import('./pages/tool/LicensePlate').then(m => ({ default: m.LicensePlate })));
 const MarkdownPreview = lazy(() => import('./pages/tool/MarkdownPreview').then(m => ({ default: m.MarkdownPreview })));
+const BeijingTime = lazy(() => import('./pages/tool/BeijingTime').then(m => ({ default: m.BeijingTime })));
 
 const HttpCode = lazy(() => import('./pages/reference/HttpCode').then(m => ({ default: m.HttpCode })));
 const AsciiTable = lazy(() => import('./pages/reference/AsciiTable').then(m => ({ default: m.AsciiTable })));
@@ -74,6 +75,7 @@ function App() {
           <Route path="tool/fuel-cost-calc" element={<Lazy><FuelCostCalc /></Lazy>} />
           <Route path="tool/license-plate" element={<Lazy><LicensePlate /></Lazy>} />
           <Route path="tool/markdown-preview" element={<Lazy><MarkdownPreview /></Lazy>} />
+          <Route path="tool/beijing-time" element={<Lazy><BeijingTime /></Lazy>} />
 
           <Route path="reference" element={<Lazy><ReferenceIndex /></Lazy>} />
           <Route path="reference/http-code" element={<Lazy><HttpCode /></Lazy>} />

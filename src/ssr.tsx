@@ -27,6 +27,7 @@ import { NoiseMeter } from './pages/tool/NoiseMeter';
 import { FuelCostCalc } from './pages/tool/FuelCostCalc';
 import { LicensePlate } from './pages/tool/LicensePlate';
 import { MarkdownPreview } from './pages/tool/MarkdownPreview';
+import { BeijingTime } from './pages/tool/BeijingTime';
 import { HttpCode } from './pages/reference/HttpCode';
 import { AsciiTable } from './pages/reference/AsciiTable';
 import { TimeFormatPlaceholder } from './pages/reference/TimeFormatPlaceholder';
@@ -49,6 +50,7 @@ export const renderRoute = (url: string) => renderToString(
         <Route path="tool/image-compress" element={<ImageCompress />} /><Route path="tool/qrcode" element={<Qrcode />} /><Route path="tool/random-chars" element={<RandomChars />} />
         <Route path="tool/core-values-encoder" element={<CoreValuesEncoder />} /><Route path="tool/noise-meter" element={<NoiseMeter />} /><Route path="tool/fuel-cost-calc" element={<FuelCostCalc />} />
         <Route path="tool/license-plate" element={<LicensePlate />} /><Route path="tool/markdown-preview" element={<MarkdownPreview />} />
+        <Route path="tool/beijing-time" element={<BeijingTime />} />
         <Route path="reference" element={<ReferenceIndex />} /><Route path="reference/http-code" element={<HttpCode />} /><Route path="reference/ascii-table" element={<AsciiTable />} />
         <Route path="reference/time-format-placeholder" element={<TimeFormatPlaceholder />} /><Route path="reference/http-mark" element={<HtmlMark />} /><Route path="reference/source" element={<Source />} />
         <Route path="*" element={<Navigate to="/tool" replace />} />
