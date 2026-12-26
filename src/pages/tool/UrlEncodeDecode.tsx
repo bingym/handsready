@@ -97,7 +97,7 @@ export const UrlEncodeDecode = () => {
               </div>
             )}
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             <Textarea
               rows={20}
               placeholder={mode === 'encode' ? 'Enter text to encode...' : 'Enter URL encoded string to decode...'}
@@ -132,7 +132,7 @@ export const UrlEncodeDecode = () => {
               </Button>
             )}
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             {displayResult ? (
               <Textarea
                 rows={20}

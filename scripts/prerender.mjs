@@ -31,6 +31,10 @@ for (const route of routes) {
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, html);
 }
+const notFound = template
+  .replace('<div id="root"></div>', `<div id="root">${renderRoute('/404')}</div>`)
+  .replace('<title>Hands Ready</title>', '<title>Page not found - Hands Ready</title>\n    <meta name="robots" content="noindex">');
+await writeFile(join(dist, '404.html'), notFound);
 const sitemap = routes.map((route) => `  <url><loc>${new URL(route === '/' ? '/' : route, siteUrl)}</loc></url>`).join('\n');
 await writeFile(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap}\n</urlset>\n`);
 await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`);

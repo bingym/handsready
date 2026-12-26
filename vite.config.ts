@@ -62,9 +62,6 @@ export default defineConfig({
           if (id.includes('/src/pages/tool/')) {
             return 'tool-pages';
           }
-          if (id.includes('/src/pages/reference/')) {
-            return 'reference-pages';
-          }
         },
       },
     },

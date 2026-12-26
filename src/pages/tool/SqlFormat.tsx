@@ -111,7 +111,7 @@ export const SqlFormat = () => {
               </div>
             )}
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             <Textarea
               rows={20}
               placeholder="Paste your SQL here..."
@@ -136,7 +136,7 @@ export const SqlFormat = () => {
               Formatted SQL
             </label>
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             {displayFormatted ? (
               <Textarea
                 rows={20}

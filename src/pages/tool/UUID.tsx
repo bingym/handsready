@@ -126,7 +126,7 @@ export const UUID = () => {
               </Button>
             </div>
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             <Textarea
               rows={20}
               placeholder="Enter UUID or click Generate to create a new one..."
@@ -151,7 +151,7 @@ export const UUID = () => {
               UUID Formats
             </label>
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             {uuidResult.valid && uuidResult.formats ? (
               <div className="space-y-3">
                 {formatItems.map((item) => (

@@ -1,1 +1,40 @@
-/* App specific styles */
+/* Shared shell and tool workspace */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #fff;
+  border-bottom: 1px solid #e6e8eb;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 28px 32px 40px;
+  min-width: 0;
+}
+
+.tool-workspace > * {
+  min-width: 0;
+}
+
+.tool-workspace > div > h1,
+.tool-workspace > div > div > h1 {
+  font-size: 1.625rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+@media (max-width: 640px) {
+  .app-content { padding: 20px 16px 32px; }
+  .tool-workspace > div > h1,
+  .tool-workspace > div > div > h1 { font-size: 1.375rem; }
+  .tool-workspace textarea[rows="20"] { height: 15rem; }
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #64748b;
+  outline-offset: 3px;
+}

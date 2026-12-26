@@ -10,40 +10,26 @@ All tools run entirely in the browser; the only server-side piece is a single ti
 | Development | JSON Formatter | `/tool/json-format` | Format, validate and view JSON data |
 | Development | SQL Formatter | `/tool/sql-format` | Format SQL queries with dialect support |
 | Development | Timestamp | `/tool/timestamp` | Convert between timestamps and datetime |
-| Development | MD5 | `/tool/md5` | Generate MD5 hash with optional HMAC |
-| Development | SHA256 | `/tool/sha256` | Generate SHA256 hash with optional HMAC |
-| Development | Base64 Encode/Decode | `/tool/base64` | Encode/decode text or files to Base64 |
-| Development | Unicode/Chinese | `/tool/unicode-zh` | Convert between Unicode and Chinese |
-| Development | Byte Calculator | `/tool/byte-calc` | Convert between byte units (B/KB/MB/GB) |
 | Development | UUID | `/tool/uuid` | Generate UUID v4 in various formats |
-| Development | URL Encode/Decode | `/tool/url-encode-decode` | Encode/decode URL components |
-| Development | Word Count | `/tool/word-count` | Count words, chars, lines and paragraphs |
-| Development | Markdown Preview | `/tool/markdown-preview` | Edit Markdown on the left, preview on the right |
+| Development | Byte Calculator | `/tool/byte-calc` | Convert between byte units (B/KB/MB/GB) |
 | Development | Byte Count | `/tool/byte-count` | Calculate string byte size in UTF-8/16/32 |
-| Photography | EXIF Info | `/tool/exif-info` | Extract EXIF metadata from images |
-| Photography | Image Compress | `/tool/image-compress` | Compress images with quality control |
-| Others | QR Code | `/tool/qrcode` | Generate QR code from text or URL |
-| Others | Random Password Generator | `/tool/random-chars` | Generate random passwords and strings |
-| Others | Text Diff | `/tool/text-diff` | Compare two texts and highlight differences |
-| Others | Core Values Encoder | `/tool/core-values-encoder` | Encode/decode text with core socialist values |
-| Others | Noise Meter | `/tool/noise-meter` | Detect ambient noise level in decibels using microphone |
-| Others | Fuel Cost Calculator | `/tool/fuel-cost-calc` | Calculate vehicle fuel/electricity cost per kilometer |
-| Others | License Plate Simulator | `/tool/license-plate` | Generate simulated license plate numbers for testing and demo |
-| Others | Beijing Time | `/tool/beijing-time` | Show the current Beijing time (UTC+8) with second and millisecond precision |
-
-## Reference
-
-Built-in reference pages:
-
-| Page | Route |
-|------|-------|
-| HTTP Status Codes | `/reference/http-code` |
-| ASCII Table | `/reference/ascii-table` |
-| Time Format Placeholders | `/reference/time-format-placeholder` |
-| HTML Escape Characters | `/reference/http-mark` |
-| Mirror Sources | `/reference/source` |
-
-Plus a curated collection of external links (books, docs, tech blogs) on the `/reference` index page, defined in `src/data/referenceData.ts`.
+| Encoding & hashing | Base64 Encode/Decode | `/tool/base64` | Encode/decode text or files to Base64 |
+| Encoding & hashing | URL Encode/Decode | `/tool/url-encode-decode` | Encode/decode URL components |
+| Encoding & hashing | Unicode/Chinese | `/tool/unicode-zh` | Convert between Unicode and Chinese |
+| Encoding & hashing | MD5 | `/tool/md5` | Generate MD5 hash with optional HMAC |
+| Encoding & hashing | SHA256 | `/tool/sha256` | Generate SHA256 hash with optional HMAC |
+| Encoding & hashing | Random Password Generator | `/tool/random-chars` | Generate random passwords and strings |
+| Encoding & hashing | Core Values Encoder | `/tool/core-values-encoder` | Encode/decode text with core socialist values |
+| Text & documents | Markdown Preview | `/tool/markdown-preview` | Edit Markdown on the left, preview on the right |
+| Text & documents | Text Diff | `/tool/text-diff` | Compare two texts and highlight differences |
+| Text & documents | Word Count | `/tool/word-count` | Count words, chars, lines and paragraphs |
+| Images | EXIF Info | `/tool/exif-info` | Extract EXIF metadata from images |
+| Images | Image Compress | `/tool/image-compress` | Compress images with quality control |
+| Images | QR Code | `/tool/qrcode` | Generate QR code from text or URL |
+| Everyday | Beijing Time | `/tool/beijing-time` | Show the current Beijing time (UTC+8) with second and millisecond precision |
+| Everyday | Noise Meter | `/tool/noise-meter` | Detect ambient noise level in decibels using microphone |
+| Everyday | Fuel Cost Calculator | `/tool/fuel-cost-calc` | Calculate vehicle fuel/electricity cost per kilometer |
+| Everyday | License Plate Simulator | `/tool/license-plate` | Generate simulated license plate numbers for testing and demo |
 
 ## Development
 
@@ -60,7 +46,7 @@ pnpm build    # type-check, build client + SSR renderer, prerender routes into d
 pnpm deploy   # build + deploy dist/ assets to Cloudflare Workers
 ```
 
-The build emits a static HTML file per route under `dist/`, plus `sitemap.xml` and `robots.txt`. Cloudflare serves missing routes as 404s; client-side React hydrates each prerendered page for tool interactions.
+The build emits a static HTML file per route under `dist/`, plus `sitemap.xml` and `robots.txt`. Cloudflare serves missing routes as 404s; client-side React renders the interactive tool interface. Both / and /tool serve the searchable toolbox; individual tool URLs remain under /tool/. The build also emits a custom 404 page.
 
 `wrangler.jsonc` points `main` at `worker/index.ts`, so `wrangler deploy` bundles that Worker and uploads `dist/` as static assets. The Worker only answers `/api/time` (millisecond server timestamp) and forwards everything else to the asset binding. `vite.config.ts` no longer uses `@cloudflare/vite-plugin` — it force-splits the build output into `dist/client`, which conflicts with the prerender script; a small dev middleware serves `/api/time` during `pnpm dev` instead.
 
@@ -71,18 +57,16 @@ src/
   App.tsx               # router + lazy-loaded routes
   main.tsx              # entry point
   components/
-    Layout/             # AppLayout, Sidebar, Footer
+    Layout/             # shared top navigation + responsive workspace
     ui/                 # shared Button, Input/Textarea, Card
     JsonViewer.tsx
     PageSkeleton.tsx    # Suspense fallback for lazy pages
   pages/
-    Home.tsx / About.tsx
+    NotFound.tsx        # missing route
     tool/               # one .tsx per tool + ToolIndex.tsx
-    reference/          # built-in reference pages + ReferenceIndex.tsx
   data/
     toolData.ts         # tool registry (name/path/description, grouped)
-    referenceData.ts    # external reference links
-  lib/ / services/ / types/
+  lib/ / types/
 worker/
   index.ts              # tiny Worker: /api/time, everything else -> static assets
 ```

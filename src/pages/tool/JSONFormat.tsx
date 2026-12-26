@@ -99,7 +99,7 @@ export const JSONFormat = () => {
               </div>
             )}
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             <Textarea
               rows={20}
               placeholder="Paste your JSON here..."
@@ -154,7 +154,7 @@ export const JSONFormat = () => {
               </div>
             )}
           </div>
-          <div className="flex-1 min-h-[500px]">
+          <div className="flex-1 min-h-[240px] sm:min-h-[500px]">
             {displayData ? (
               <JsonViewer 
                 data={displayData} 

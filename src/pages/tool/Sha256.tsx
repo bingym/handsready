@@ -83,7 +83,7 @@ export const Sha256 = () => {
               </div>
             )}
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             <Textarea
               rows={20}
               placeholder="Enter text to hash..."
@@ -111,7 +111,7 @@ export const Sha256 = () => {
               </Button>
             )}
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             {sha256Result ? (
               <Textarea
                 rows={20}

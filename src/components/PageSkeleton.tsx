@@ -3,7 +3,7 @@ export const PageSkeleton = () => (
     {/* Title */}
     <div className="mb-8">
       <div className="h-9 w-48 bg-gray-200 rounded-md mb-3" />
-      <div className="h-4 w-80 bg-gray-100 rounded" />
+      <div className="h-4 w-80 max-w-full bg-gray-100 rounded" />
     </div>
     {/* Content blocks */}
     <div className="space-y-6">

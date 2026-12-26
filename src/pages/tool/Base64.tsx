@@ -202,7 +202,7 @@ export const Base64 = () => {
             )}
           </div>
           <div 
-            className="flex-1 flex flex-col min-h-[500px]"
+            className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]"
             onDragEnter={handleDragEnter}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
@@ -255,7 +255,7 @@ export const Base64 = () => {
               </Button>
             )}
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             {displayResult ? (
               <Textarea
                 rows={20}

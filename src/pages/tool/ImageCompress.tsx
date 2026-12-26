@@ -530,7 +530,7 @@ export const ImageCompress = () => {
             )}
           </div>
           <div
-            className="flex-1 flex flex-col min-h-[500px]"
+            className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]"
             onDragEnter={handleDragEnter}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
@@ -599,7 +599,7 @@ export const ImageCompress = () => {
               </Button>
             )}
           </div>
-          <div className="flex-1 flex flex-col min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
             {compressedUrl ? (
               <div className="w-full h-full bg-gray-50 rounded-lg border border-gray-200 overflow-hidden">
                 <img

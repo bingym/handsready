@@ -1,17 +1,15 @@
 import { Suspense, lazy, type ReactNode } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { AppLayout } from './components/Layout';
+import { NotFound } from './pages/NotFound';
 import { PageSkeleton } from './components/PageSkeleton';
-import './App.css';
 
 const Lazy = ({ children }: { children: ReactNode }) => (
   <Suspense fallback={<PageSkeleton />}>{children}</Suspense>
 );
 
-const About = lazy(() => import('./pages/About').then(m => ({ default: m.About })));
 const ToolIndex = lazy(() => import('./pages/tool/ToolIndex').then(m => ({ default: m.ToolIndex })));
-const ReferenceIndex = lazy(() => import('./pages/reference/ReferenceIndex').then(m => ({ default: m.ReferenceIndex })));
 
 const JSONFormat = lazy(() => import('./pages/tool/JSONFormat').then(m => ({ default: m.JSONFormat })));
 const Base64 = lazy(() => import('./pages/tool/Base64').then(m => ({ default: m.Base64 })));
@@ -37,12 +35,6 @@ const LicensePlate = lazy(() => import('./pages/tool/LicensePlate').then(m => ({
 const MarkdownPreview = lazy(() => import('./pages/tool/MarkdownPreview').then(m => ({ default: m.MarkdownPreview })));
 const BeijingTime = lazy(() => import('./pages/tool/BeijingTime').then(m => ({ default: m.BeijingTime })));
 
-const HttpCode = lazy(() => import('./pages/reference/HttpCode').then(m => ({ default: m.HttpCode })));
-const AsciiTable = lazy(() => import('./pages/reference/AsciiTable').then(m => ({ default: m.AsciiTable })));
-const TimeFormatPlaceholder = lazy(() => import('./pages/reference/TimeFormatPlaceholder').then(m => ({ default: m.TimeFormatPlaceholder })));
-const HtmlMark = lazy(() => import('./pages/reference/HtmlMark').then(m => ({ default: m.HtmlMark })));
-const Source = lazy(() => import('./pages/reference/Source').then(m => ({ default: m.Source })));
-
 function App() {
   return (
     <BrowserRouter>
@@ -50,7 +42,6 @@ function App() {
       <Routes>
         <Route path="/" element={<AppLayout />}>
           <Route index element={<Lazy><ToolIndex /></Lazy>} />
-          <Route path="about" element={<Lazy><About /></Lazy>} />
 
           <Route path="tool" element={<Lazy><ToolIndex /></Lazy>} />
           <Route path="tool/json-format" element={<Lazy><JSONFormat /></Lazy>} />
@@ -77,14 +68,7 @@ function App() {
           <Route path="tool/markdown-preview" element={<Lazy><MarkdownPreview /></Lazy>} />
           <Route path="tool/beijing-time" element={<Lazy><BeijingTime /></Lazy>} />
 
-          <Route path="reference" element={<Lazy><ReferenceIndex /></Lazy>} />
-          <Route path="reference/http-code" element={<Lazy><HttpCode /></Lazy>} />
-          <Route path="reference/ascii-table" element={<Lazy><AsciiTable /></Lazy>} />
-          <Route path="reference/time-format-placeholder" element={<Lazy><TimeFormatPlaceholder /></Lazy>} />
-          <Route path="reference/http-mark" element={<Lazy><HtmlMark /></Lazy>} />
-          <Route path="reference/source" element={<Lazy><Source /></Lazy>} />
-
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

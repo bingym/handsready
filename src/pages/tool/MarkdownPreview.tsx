@@ -141,7 +141,7 @@ export const MarkdownPreview = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 lg:h-[calc(100vh-4rem)]">
+    <div className="flex flex-col gap-4 lg:h-[calc(100dvh-8rem)] lg:min-h-[420px]">
       <h1 className="text-3xl font-bold shrink-0">Markdown Preview</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1 min-h-0">
