@@ -1,7 +1,7 @@
+import { Output } from '@/components/ui/ToolFields';
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
-import { Textarea } from '@/components/ui/Input';
-import { Upload, Image as ImageIcon, Copy, X } from 'lucide-react';
+import { Upload, Image as ImageIcon, X } from 'lucide-react';
 import { toast } from '@/lib/toast';
 import { encodeImage, outputName } from '@/lib/images';
 import { download } from '@/lib/download';
@@ -143,20 +143,8 @@ export const ExifInfo = () => {
     setIsDragging(false);
   };
 
-  const handleCopy = () => {
-    if (exifData) {
-      const jsonString = JSON.stringify(exifData, null, 2);
-      navigator.clipboard.writeText(jsonString);
-      toast.success('EXIF data copied');
-    }
-  };
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">EXIF Info</h1>
-      </div>
-
+    <div className="space-y-4 sm:space-y-5">
       {/* Options */}
       <div className="flex items-center gap-4 flex-wrap">
         <label className="cursor-pointer">
@@ -197,18 +185,18 @@ export const ExifInfo = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Input - Image Preview */}
         <div className="space-y-2 flex flex-col">
-          <div className="flex items-center justify-between">
+          <div className="flex min-h-10 items-center justify-between gap-3">
             <label className="block text-sm font-medium text-gray-700">
               Image Preview
             </label>
             {file && (
-              <div className="min-w-0 break-all text-xs text-gray-600">
+              <div className="min-w-0 flex-1 truncate text-right text-xs text-gray-600">
                 {file.name}
               </div>
             )}
           </div>
           <div
-            className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]"
+            className="flex-1 flex flex-col h-52 lg:h-[25rem]"
             onDragEnter={handleDragEnter}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
@@ -260,40 +248,8 @@ export const ExifInfo = () => {
           </div>
         </div>
 
-        {/* Output - EXIF Data */}
-        <div className="space-y-2 flex flex-col">
-          <div className="flex items-center justify-between">
-            <label className="block text-sm font-medium text-gray-700">
-              EXIF Data
-            </label>
-            {exifData && (
-              <Button
-                onClick={handleCopy}
-                variant="outline"
-                className="px-2 py-1 text-xs flex items-center gap-1"
-              >
-                <Copy className="w-3 h-3" />
-                Copy
-              </Button>
-            )}
-          </div>
-          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
-            {exifData ? (
-              <Textarea
-                rows={20}
-                value={JSON.stringify(exifData, null, 2)}
-                readOnly
-                className="w-full h-full font-mono text-sm resize-none bg-gray-50"
-              />
-            ) : (
-              <div className="w-full h-full bg-gray-50 rounded-lg border border-gray-200 flex items-center justify-center">
-                <div className="text-gray-400 text-sm text-center">
-                  {loading ? 'Extracting EXIF data...' : 'EXIF data will appear here...'}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
+        <Output title="EXIF Data" rows={19} value={exifData ? JSON.stringify(exifData, null, 2) : ''}
+          placeholder={loading ? 'Extracting EXIF data…' : 'EXIF data will appear here'} />
       </div>
     </div>
   );

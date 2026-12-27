@@ -28,7 +28,7 @@ export function FileDrop({
   return (
     <div
       className={
-        'relative flex flex-col items-center gap-3 rounded-xl border-2 border-dashed px-4 py-10 text-center text-sm text-slate-600 ' +
+        'relative flex flex-col items-center gap-2 rounded-xl border-2 border-dashed p-4 sm:gap-3 sm:py-10 text-center text-sm text-slate-600 ' +
         (drag ? 'border-slate-600 bg-slate-100' : 'bg-white')
       }
       onDragOver={(e) => {
@@ -54,14 +54,14 @@ export function FileDrop({
           if (file) onFile(file);
         }}
       />
-      <Upload className="size-6" />
+      <Upload className="hidden size-6 sm:block" />
       {hint ??
         (images
           ? 'Drop a QR image or paste a screenshot'
           : 'Drop a file here to calculate its checksum locally')}
       <Button onClick={() => input.current?.click()}>{images ? 'Choose image' : 'Choose file'}</Button>
       {drag && (
-        <div className="absolute inset-0 grid place-items-center rounded-xl bg-slate-100">Drop here</div>
+        <div className="pointer-events-none absolute inset-0 grid place-items-center rounded-xl bg-slate-100">Drop here</div>
       )}
     </div>
   );

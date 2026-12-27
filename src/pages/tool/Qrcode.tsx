@@ -64,8 +64,7 @@ export const Qrcode = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">QR Code</h1>
+    <div className="space-y-4 sm:space-y-5">
       <Modes<'Generate' | 'Read image' | 'Camera'>
         names={['Generate', 'Read image', 'Camera']}
         value={mode}
@@ -79,8 +78,8 @@ export const Qrcode = () => {
         <>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Content to encode</label>
-              <Textarea
+              <label htmlFor="qr-content" className="block text-sm font-medium text-gray-700 mb-2">Content to encode</label>
+              <Textarea id="qr-content"
                 rows={8}
                 placeholder="Enter text, URL, or any content to generate QR code..."
                 value={content}

@@ -21,8 +21,7 @@ export function CurlConverter() {
     }
   }, [input, client, hide]);
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">cURL to Code</h1>
+    <div className="space-y-4 sm:space-y-5">
       <Modes<Client> names={['Fetch', 'Axios', 'Python', 'Go', 'Java']} value={client} onChange={setClient} />
       <div className="space-y-2 rounded-lg border bg-white p-4 text-sm">
         <label className="flex items-center gap-2 font-medium">
@@ -30,8 +29,7 @@ export function CurlConverter() {
           Redact common credential headers
         </label>
         <p className="text-slate-600">
-          Paste a Bash-style cURL command. No request is sent. Review URLs and bodies for secrets. Client
-          defaults for redirects, cookies and restricted headers may differ.
+          Use Bash-style cURL. Check URLs and bodies for secrets. Clients may handle redirects, cookies and restricted headers differently.
         </p>
       </div>
       <ConversionEditor

@@ -48,8 +48,7 @@ export function ColorConverter() {
     back = colorInfo(bg);
   const ratio = front && back ? contrast(front.color, back.color) : undefined;
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Color Converter</h1>
+    <div className="space-y-4 sm:space-y-5">
       <p className="text-sm text-slate-600">
         Enter HEX, RGB, HSL, OKLCH or a CSS color name. Conversions use sRGB. Transparent backgrounds are
         shown over white.

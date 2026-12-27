@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Textarea } from '@/components/ui/Input';
+import { EditorInput } from '@/components/ui/ToolFields';
 import { Database } from 'lucide-react';
 
 const getUTF8ByteCount = (str: string): number => {
@@ -50,25 +50,21 @@ export const ByteCount = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Byte Count</h1>
-      </div>
-
-      {/* Statistics Display */}
-      <div className="bg-gray-50 rounded-lg border border-gray-200 p-6">
+    <div className="space-y-4 sm:space-y-5">
+      <EditorInput title="Text Input" value={text} onChange={setText} placeholder="Enter text to analyze..." rows={9} />
+      <div className="rounded-xl bg-white border p-3 sm:p-5">
         <div className="flex items-center gap-2 mb-4">
           <Database className="w-5 h-5 text-gray-600" />
           <h2 className="text-lg font-semibold text-gray-700">Byte Statistics</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-4">
           {statItems.map((item) => (
             <div
               key={item.label}
-              className={`p-4 rounded-lg border ${colorClasses[item.color as keyof typeof colorClasses]}`}
+              className={`p-2 sm:p-4 rounded-lg border ${colorClasses[item.color as keyof typeof colorClasses]}`}
             >
               <div className="text-xs font-medium mb-1 opacity-80">{item.label}</div>
-              <div className="text-2xl font-bold">
+              <div className="text-xl sm:text-2xl font-semibold">
                 {item.value.toLocaleString()}
                 {item.unit && <span className="text-base ml-1">{item.unit}</span>}
               </div>
@@ -77,23 +73,6 @@ export const ByteCount = () => {
         </div>
       </div>
 
-      {/* Input Area */}
-      <div className="space-y-2 flex flex-col">
-        <div className="flex items-center justify-between">
-          <label className="block text-sm font-medium text-gray-700">
-            Text Input
-          </label>
-        </div>
-        <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
-          <Textarea
-            rows={20}
-            placeholder="Enter text to count bytes..."
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            className="w-full h-full font-mono text-sm resize-none"
-          />
-        </div>
-      </div>
     </div>
   );
 };

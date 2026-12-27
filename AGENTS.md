@@ -36,12 +36,13 @@ Always verify with `pnpm run build` after changing code.
 src/
   App.tsx               # all routes, all pages lazy-loaded via Suspense + PageSkeleton
   ssr.tsx               # build-time route renderer and per-route SEO metadata
-  components/Layout/    # AppLayout, QuickSearch dialog and main Outlet
+  components/Layout/    # AppLayout with tool heading, QuickSearch dialog and main Outlet
   components/ui/        # Button, Input/Textarea, Card, ToolFields and FileDrop
+  components/ToolIcon.tsx # shared icons and category colors for cards and tool pages
   components/           # ConversionEditor, HashTool, FileChecksum, QrCamera, QrReader and JsonViewer
-  pages/tool/           # one .tsx per tool + ToolIndex.tsx (search + category tabs)
+  pages/tool/           # one .tsx per tool + ToolIndex.tsx (search + category filters)
   pages/NotFound.tsx    # missing route, including static 404.html
-  data/toolData.ts      # grouped registry and English/Chinese search keywords
+  data/toolData.ts      # group slugs, tool metadata and bilingual search aliases
   lib/                  # pure tool logic and toast.ts (Sonner)
   workers/              # browser workers for regex, checksums, JSONPath, logs and masking
   types/                # registry types and browser subpath declarations
@@ -64,10 +65,18 @@ Path alias: `@` -> `src/` (see `vite.config.ts`).
    (e.g. `export const FooBar = () => {...}`), reusing `@/components/ui/*` and `@/lib/toast`.
 2. Register lazy import + `<Route path="tool/<slug>" ...>` in `src/App.tsx` and the corresponding eager route in `src/ssr.tsx`
    (Vite keeps page imports split by route and groups selected shared dependencies in `vite.config.ts`).
-3. Add `{ Name, Path, Description, Keywords }` to the right group in `src/data/toolData.ts` and a Lucide icon in `ToolIndex.tsx`
-   (include Chinese search terms and English aliases. Name and description are also used for SEO).
+3. Add `{ Name, Path, Description, Keywords }` to the right group in `src/data/toolData.ts` and a Lucide icon in `src/components/ToolIcon.tsx`
+   (include Chinese search terms and English aliases. Name and description also drive the page header and SEO).
 4. Update the Tools table in `README.md` and any relevant section of this file.
 5. Run `pnpm test`, `pnpm lint` and `pnpm run build`.
+
+## Navigation and responsive layout
+
+- Each tool belongs to one group in `toolData.ts`. Keep the group's `Slug` stable. Both `/` and `/tool` accept `?category=<slug>`. Unknown slugs show all tools. Preserve existing tool paths for bookmarks, favorites and recents.
+- Choose the group by task. Use JSON & Data for structured formats and SQL, Web & API for HTTP and logs, Text & Documents for text operations, Encoding & Hashing for codecs and checksums, Date & Time for clocks and scheduling, IDs & Numbers for identifiers and units, Images & Color for visual tools, and Everyday for the remaining utilities.
+- AppLayout renders the tool icon, category link, h1 and description from the registry. Start tool pages with their controls. Keep tool-specific instructions, warnings and review steps visible where needed.
+- Use `ui/ToolFields.tsx` for Modes, EditorInput, Output, CopyButton, ErrorText and PanelHeader. EditorPair stacks input and result on narrow screens and provides a jump button in EditorInput. MobileOptions collapses secondary controls on phones and keeps them mounted. Use ConversionEditor for file-backed text conversions.
+- Check narrow widths from 320px, including long results. Allow wrapping in action rows and keep horizontal overflow within tables or code panes. Associate labels with controls and retain touch targets and focus indicators.
 
 ## Tool notes
 
@@ -99,6 +108,5 @@ Path alias: `@` -> `src/` (see `vite.config.ts`).
   clock into the HTML, so render a placeholder (`--:--:--`) and only compute the current
   time inside `useEffect`. Never call `Date.now()`/`performance` during render.
 - Icons from `lucide-react`. Markdown rendering via `react-markdown` + `remark-gfm`.
-- Keep UI consistent with existing tools: `text-3xl font-bold` page title,
-  neutral slate/white Tailwind palette, responsive `grid lg:grid-cols-2` layouts. The shared shell controls responsive page spacing and title size.
+- Follow the neutral slate/white palette, `space-y-4 sm:space-y-5` page spacing and responsive `grid lg:grid-cols-2` layouts.
 - Do not commit secrets; do not force-push; only commit when explicitly asked.

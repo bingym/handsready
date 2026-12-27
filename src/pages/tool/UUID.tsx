@@ -1,7 +1,8 @@
+import { CopyButton } from '@/components/ui/ToolFields';
 import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Input';
-import { Copy, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
+import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 import { toast } from '@/lib/toast';
 
 const generateUUID = (): string => {
@@ -75,11 +76,6 @@ export const UUID = () => {
     toast.success('UUID generated');
   };
 
-  const handleCopy = (text: string, type: string) => {
-    navigator.clipboard.writeText(text);
-    toast.success(`${type} copied`);
-  };
-
   const formatItems = [
     { key: 'lowerWithoutSep', label: 'Lowercase without separator', value: uuidResult.formats?.lowerWithoutSep },
     { key: 'lowerWithSep', label: 'Lowercase with separator', value: uuidResult.formats?.lowerWithSep },
@@ -88,16 +84,12 @@ export const UUID = () => {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">UUID Generator & Formatter</h1>
-      </div>
-
+    <div className="space-y-4 sm:space-y-5">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Input */}
         <div className="space-y-2 flex flex-col">
-          <div className="flex items-center justify-between">
-            <label className="block text-sm font-medium text-gray-700">
+          <div className="flex flex-wrap gap-2 min-h-10 items-center justify-between">
+            <label htmlFor="uuid" className="block text-sm font-medium text-gray-700">
               UUID Input
             </label>
             <div className="flex items-center gap-2">
@@ -126,9 +118,9 @@ export const UUID = () => {
               </Button>
             </div>
           </div>
-          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-24">
             <Textarea
-              rows={20}
+              id="uuid" rows={4}
               placeholder="Enter UUID or click Generate to create a new one..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -137,7 +129,7 @@ export const UUID = () => {
               }`}
             />
             {input && !uuidResult.valid && (
-              <div className="text-xs text-red-600 bg-red-50 p-2 rounded border border-red-200 mt-2">
+              <div role="alert" className="text-xs text-red-600 bg-red-50 p-2 rounded border border-red-200 mt-2">
                 Invalid UUID format. UUID should be 32 characters (without separators) or 36 characters (with separators).
               </div>
             )}
@@ -146,30 +138,23 @@ export const UUID = () => {
 
         {/* Output */}
         <div className="space-y-2 flex flex-col">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap gap-2 min-h-10 items-center justify-between">
             <label className="block text-sm font-medium text-gray-700">
               UUID Formats
             </label>
           </div>
-          <div className="flex-1 flex flex-col min-h-[240px] sm:min-h-[500px]">
+          <div className="flex-1 flex flex-col min-h-24">
             {uuidResult.valid && uuidResult.formats ? (
               <div className="space-y-3">
                 {formatItems.map((item) => (
                   <div
                     key={item.key}
-                    className="bg-gray-50 rounded-lg border border-gray-200 p-4 hover:border-gray-300 transition-colors"
+                    className="bg-white rounded-lg border border-gray-200 p-3 hover:border-gray-300 transition-colors"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="text-xs font-medium text-gray-600">{item.label}</div>
                       {item.value && (
-                        <Button
-                          onClick={() => handleCopy(item.value!, item.label)}
-                          variant="outline"
-                          className="px-2 py-1 text-xs flex items-center gap-1"
-                        >
-                          <Copy className="w-3 h-3" />
-                          Copy
-                        </Button>
+                        <CopyButton value={item.value} />
                       )}
                     </div>
                     <div className="font-mono text-sm text-gray-900 break-all">
@@ -179,7 +164,7 @@ export const UUID = () => {
                 ))}
               </div>
             ) : (
-              <div className="w-full h-full bg-gray-50 rounded-lg border border-gray-200 flex items-center justify-center">
+              <div className="w-full min-h-24 bg-white rounded-lg border border-gray-200 flex items-center justify-center">
                 <div className="text-gray-400 text-sm text-center">
                   {input ? 'Invalid UUID format' : 'UUID formats will appear here...'}
                 </div>

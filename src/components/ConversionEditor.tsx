@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { Download } from 'lucide-react';
 import { Button } from './ui/Button';
-import { Textarea } from './ui/Input';
-import { ErrorText, Output } from './ui/ToolFields';
+import { EditorInput, EditorPair, Output } from './ui/ToolFields';
 import { toast } from '@/lib/toast';
 import { download } from '@/lib/download';
 
@@ -62,26 +62,34 @@ export function ConversionEditor({ from, to, filename, input, output = '', error
         />
         <Button onClick={() => picker.current?.click()}>Open file</Button>
         <Button onClick={() => change(example)}>Example</Button>
-        <Button disabled={!input} onClick={() => change('')}>
-          Clear
-        </Button>
-        <Button
-          variant="primary"
-          className="sm:ml-auto"
-          disabled={!output}
-          onClick={() =>
-            download(
-              new Blob([to === 'CSV' || to === 'TSV' ? '\uFEFF' : '', output], {
-                type: 'text/plain;charset=utf-8',
-              }),
-              filename ?? 'converted.' + to.toLowerCase(),
-            )
-          }
-        >
-          Download {to}
-        </Button>
       </div>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <EditorPair
+        result={
+          <Output
+            title={to + ' output'}
+            value={output}
+            rows={16}
+            actions={
+              <Button
+                variant="primary"
+                aria-label={'Download ' + to}
+                disabled={!output}
+                onClick={() =>
+                  download(
+                    new Blob([to === 'CSV' || to === 'TSV' ? '\uFEFF' : '', output], {
+                      type: 'text/plain;charset=utf-8',
+                    }),
+                    filename ?? 'converted.' + to.toLowerCase(),
+                  )
+                }
+              >
+                <Download size={16} className="sm:hidden" />
+                <span className="hidden sm:inline">Download {to}</span>
+              </Button>
+            }
+          />
+        }
+      >
         <div
           className="relative min-w-0 space-y-2"
           onDragOver={(e) => {
@@ -95,16 +103,11 @@ export function ConversionEditor({ from, to, filename, input, output = '', error
             read(e.dataTransfer.files[0]);
           }}
         >
-          <label htmlFor="conversion-input" className="flex h-7 items-center text-sm font-medium">
-            {from} input
-          </label>
-          <Textarea
-            id="conversion-input"
-            rows={16}
-            className="font-mono"
+          <EditorInput
+            title={from + ' input'}
             value={input}
-            onChange={(e) => change(e.target.value)}
-            spellCheck={false}
+            onChange={change}
+            error={error}
             placeholder={'Paste ' + from + ' or drop a file here'}
           />
           {drag && (
@@ -112,10 +115,8 @@ export function ConversionEditor({ from, to, filename, input, output = '', error
               Drop file here
             </div>
           )}
-          <ErrorText message={error} />
         </div>
-        <Output title={to + ' output'} value={output} rows={16} />
-      </div>
+      </EditorPair>
     </>
   );
 }

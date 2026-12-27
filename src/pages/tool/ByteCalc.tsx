@@ -167,18 +167,14 @@ export const ByteCalc = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Byte Calculator</h1>
-      </div>
-
+    <div className="space-y-4 sm:space-y-5">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {units.map((unit) => (
           <div key={unit.key} className="space-y-2">
-            <label className="block text-sm font-medium text-gray-700">
+            <label htmlFor={unit.key} className="block text-sm font-medium text-gray-700">
               {unit.label} ({unit.shortLabel})
             </label>
-            <Input
+            <Input id={unit.key} inputMode="decimal"
               value={getDisplayValue(unit.key)}
               onChange={(e) => handleInputChange(unit.key, e.target.value)}
               placeholder={`Enter ${unit.shortLabel} value`}

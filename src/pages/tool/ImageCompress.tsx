@@ -111,12 +111,11 @@ export function ImageCompress() {
   const active = items[selected];
   const hasPng = format === 'image/png' || (!format && items.some((i) => i.file.type === 'image/png'));
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Image Compress</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="space-y-4 rounded-xl border bg-white p-4 text-sm">
         <Modes names={modes} value={mode} onChange={setMode} />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <label className="col-span-2 min-[420px]:col-span-1">
             Output format
             <select
               className="mt-2 block h-10 w-full rounded-md border bg-white px-3"
@@ -131,7 +130,7 @@ export function ImageCompress() {
             </select>
           </label>
           {mode === 'By quality' ? (
-            <label>
+            <label className="col-span-2 min-[420px]:col-span-1">
               Quality · {quality}%
               <input
                 className="mt-2 block h-10 w-full accent-slate-800"
@@ -143,7 +142,7 @@ export function ImageCompress() {
               />
             </label>
           ) : (
-            <label>
+            <label className="col-span-2 min-[420px]:col-span-1">
               Target size (KB)
               <Input
                 type="number"
@@ -264,6 +263,7 @@ export function ImageCompress() {
                       'min-w-32 flex-1 text-left break-all hover:underline ' +
                       (index === selected ? 'font-semibold' : '')
                     }
+                    aria-pressed={selected === index}
                     onClick={() => setSelected(index)}
                   >
                     {file.name}

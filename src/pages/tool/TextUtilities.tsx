@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Input, Textarea } from '@/components/ui/Input';
+import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
-import { Output, Modes } from '@/components/ui/ToolFields';
+import { MobileOptions, Output, Modes, EditorPair, EditorInput } from '@/components/ui/ToolFields';
 import { defaults, transformLines } from '@/lib/lines';
 
 export function TextUtilities() {
@@ -17,12 +17,11 @@ export function TextUtilities() {
     suffix: 'Suffix',
   };
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Text Utilities</h1>
-      <div className="space-y-4 rounded-lg border bg-white p-4 text-sm">
-        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+    <div className="space-y-4 sm:space-y-5">
+      <MobileOptions label={'Text options'}>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {(Object.keys(fields) as (keyof typeof fields)[]).map((key) => (
-            <label key={key}>
+            <label className="flex flex-col justify-end" key={key}>
               {fields[key]}
               <Input
                 className="mt-1"
@@ -32,7 +31,7 @@ export function TextUtilities() {
             </label>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {(['trim', 'blanks', 'unique', 'exclude'] as const).map((key, i) => (
             <label key={key} className="flex items-center gap-2">
               <input
@@ -64,7 +63,7 @@ export function TextUtilities() {
             Reset options
           </Button>
         </div>
-      </div>
+      </MobileOptions>
       <div className="flex flex-wrap items-center gap-3">
         <Modes
           names={['Lines', 'Join', 'SQL IN', 'JSON array']}
@@ -82,19 +81,16 @@ export function TextUtilities() {
           </label>
         )}
       </div>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <label className="space-y-2 text-sm font-medium">
-          <span className="flex h-7 items-center">Input</span>
-          <Textarea
-            rows={20}
-            className="font-mono"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Paste a list of IDs, names or lines of text"
-          />
-        </label>
-        <Output title={'Output · ' + result.count + ' items'} value={result.value} rows={20} />
-      </div>
+      <EditorPair
+        result={<Output title={'Output · ' + result.count + ' items'} value={result.value} rows={16} />}
+      >
+        <EditorInput
+          title="Input"
+          value={input}
+          onChange={setInput}
+          placeholder="Paste a list of IDs, names or lines of text"
+        />
+      </EditorPair>
     </div>
   );
 }

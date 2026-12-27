@@ -70,10 +70,10 @@ export function QuickSearch() {
         onClick={(e) => {
           if (e.target === e.currentTarget) modal.current?.close();
         }}
-        className="mx-auto mt-[12vh] w-[calc(100%-2rem)] max-w-xl rounded-xl bg-white text-slate-900 shadow-xl backdrop:bg-slate-900/30"
+        className="mx-auto mt-3 sm:mt-[12dvh] w-[calc(100%-2rem)] max-w-xl rounded-xl bg-white text-slate-900 shadow-xl backdrop:bg-slate-900/30"
       >
         <div>
-          <div className="flex items-center gap-3 border-b p-4">
+          <div className="flex items-center gap-2 border-b pl-4 pr-1 py-1 sm:py-2">
             <Search className="size-5 text-slate-500" />
             <input
               ref={input}
@@ -105,7 +105,7 @@ export function QuickSearch() {
             />
             <button
               aria-label="Close search"
-              className="rounded-md p-1 hover:bg-slate-100"
+              className="rounded-md grid size-11 place-items-center hover:bg-slate-100"
               onClick={() => modal.current?.close()}
             >
               <X size={17} />
@@ -115,7 +115,7 @@ export function QuickSearch() {
             role="listbox"
             id="tool-options"
             aria-label="Matching tools"
-            className="max-h-[54vh] overflow-y-auto p-2"
+            className="max-h-[min(58dvh,28rem)] overflow-y-auto overscroll-contain p-2"
           >
             {results.map((tool, i) => (
               <li
@@ -139,7 +139,9 @@ export function QuickSearch() {
             ))}
           </ul>
           {!results.length && <p className="p-4 text-center text-sm text-slate-500">No matching tools</p>}
-          <p className="border-t px-4 py-3 text-xs text-slate-500">↑ ↓ Navigate · Enter Open · Esc Close</p>
+          <p className="hidden sm:block border-t px-4 py-3 text-xs text-slate-500">
+            ↑ ↓ Navigate · Enter Open · Esc Close
+          </p>
         </div>
       </dialog>
     </>

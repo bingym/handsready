@@ -149,8 +149,7 @@ export const NoiseMeter = () => {
   const meterPercent = Math.min(100, (currentDb / 120) * 100);
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Noise Meter</h1>
+    <div className="space-y-4 sm:space-y-5">
       <p className="text-gray-600">使用麦克风实时检测环境噪音分贝值</p>
 
       {error && (

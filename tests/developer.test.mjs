@@ -156,3 +156,12 @@ test('plain names and cookie lists are redacted without exposing the rest of the
 test('explicit level fields override incidental severity words in messages', () => {
   assert.equal(levelOf('{"msg":"error count 0","level":"info"}'), 'INFO');
 });
+
+test('category searches work in both languages and combine with individual tool aliases', () => {
+  const paths = (query) => allTools.filter(matchesTool(query)).map((tool) => tool.Path);
+  assert.deepEqual(paths('接口 bearer'), ['/tool/jwt-decoder']);
+  assert.deepEqual(paths('date cron'), ['/tool/cron-parser']);
+  assert.deepEqual(paths('数字 雪花'), ['/tool/snowflake']);
+  assert.deepEqual(paths('图片 WCAG'), ['/tool/color-converter']);
+  assert.deepEqual(paths('图片 crontab'), []);
+});

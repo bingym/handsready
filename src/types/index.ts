@@ -7,6 +7,8 @@ export interface SingleFunc {
 }
 
 export interface FuncGroup {
+  Slug: string;
+  Keywords: string;
   Name: string;
   Data: SingleFunc[];
 }

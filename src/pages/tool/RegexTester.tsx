@@ -45,10 +45,9 @@ export function RegexTester() {
   }, [pattern, source, active, replacement, key]);
   const result = response?.key === key ? response.data : undefined;
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Regex Tester</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-sm text-slate-600">Try a pattern</span>
+        <span className="w-full sm:w-auto sm:mr-1 text-sm text-slate-600">Try a pattern</span>
         {Object.entries(examples).map(([label, value]) => (
           <Button key={label} onClick={() => setPattern(value)}>
             {label}
@@ -60,7 +59,7 @@ export function RegexTester() {
           aria-label="Pattern"
           spellCheck={false}
           placeholder="JavaScript pattern without / delimiters"
-          className="min-w-48 flex-1 font-mono"
+          className="basis-full sm:min-w-48 sm:flex-1 font-mono"
           value={pattern}
           onChange={(e) => setPattern(e.target.value)}
         />

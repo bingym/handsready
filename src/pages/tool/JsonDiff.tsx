@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
-import { Input, Textarea } from '@/components/ui/Input';
-import { CopyButton, ErrorText } from '@/components/ui/ToolFields';
+import { Input } from '@/components/ui/Input';
+import { CopyButton, EditorInput, ErrorText } from '@/components/ui/ToolFields';
 import { diffJson } from '@/lib/jsonDiff';
 
 const colors = { Added: 'text-green-700', Removed: 'text-red-700', Changed: 'text-amber-700' };
@@ -19,8 +19,7 @@ export function JsonDiff() {
   }, [left, right, ignore, unordered]);
   const { changes, error } = result;
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">JSON Diff</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-center gap-4 text-sm">
         <label className="flex items-center gap-2">
           <input
@@ -42,26 +41,20 @@ export function JsonDiff() {
         </label>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
-        <label className="text-sm font-medium">
-          Original
-          <Textarea
-            className="mt-2 font-mono"
-            rows={12}
-            value={left}
-            onChange={(e) => setLeft(e.target.value)}
-            placeholder="Paste original JSON"
-          />
-        </label>
-        <label className="text-sm font-medium">
-          Updated
-          <Textarea
-            className="mt-2 font-mono"
-            rows={12}
-            value={right}
-            onChange={(e) => setRight(e.target.value)}
-            placeholder="Paste updated JSON"
-          />
-        </label>
+        <EditorInput
+          title="Original"
+          value={left}
+          onChange={setLeft}
+          placeholder="Paste original JSON"
+          rows={12}
+        />
+        <EditorInput
+          title="Updated"
+          value={right}
+          onChange={setRight}
+          placeholder="Paste updated JSON"
+          rows={12}
+        />
       </div>
       <ErrorText message={error} />
       {changes && (

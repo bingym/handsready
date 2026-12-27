@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import CryptoJS from 'crypto-js';
 import { FileChecksum } from './FileChecksum';
-import { Input, Textarea } from './ui/Input';
-import { ErrorText, Modes, Output } from './ui/ToolFields';
+import { Input } from './ui/Input';
+import { Modes, Output, EditorPair, EditorInput } from './ui/ToolFields';
 
 export function HashTool({ algorithm }: { algorithm: 'MD5' | 'SHA256' }) {
   const [mode, setMode] = useState<'Text' | 'File'>('Text');
@@ -21,8 +21,7 @@ export function HashTool({ algorithm }: { algorithm: 'MD5' | 'SHA256' }) {
   }, [algorithm, input, key, uppercase]);
 
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">{algorithm} Hash</h1>
+    <div className="space-y-4 sm:space-y-5">
       <Modes<'Text' | 'File'> names={['Text', 'File']} value={mode} onChange={setMode} />
       {mode === 'File' ? (
         <FileChecksum algorithm={algorithm} />
@@ -52,20 +51,16 @@ export function HashTool({ algorithm }: { algorithm: 'MD5' | 'SHA256' }) {
               </select>
             </label>
           </div>
-          <div className="grid gap-5 lg:grid-cols-2">
-            <label className="space-y-2 text-sm font-medium">
-              <span className="flex h-7 items-center">Input Text</span>
-              <Textarea
-                rows={20}
-                className="font-mono"
-                placeholder="Enter text to hash..."
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-              />
-              {hash === null && <ErrorText message="Unable to encode input as UTF-8." />}
-            </label>
-            <Output title={algorithm + ' Hash'} value={hash ?? ''} rows={20} />
-          </div>
+          <EditorPair result={<Output title={algorithm + ' Hash'} value={hash ?? ''} rows={4} />}>
+            <EditorInput
+              title="Input Text"
+              value={input}
+              onChange={setInput}
+              rows={10}
+              placeholder="Enter text to hash..."
+              error={hash === null ? 'Unable to encode input as UTF-8.' : undefined}
+            />
+          </EditorPair>
         </>
       )}
     </div>

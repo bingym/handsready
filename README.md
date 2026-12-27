@@ -5,48 +5,52 @@ All tools run entirely in the browser; the only server-side piece is a single ti
 
 ## Tools
 
+Browse by category using the buttons on desktop or the category picker on smaller screens. Tap a tool’s category above its title to return to the filtered list. Bookmark a category directly, for example `/tool?category=json` or `/tool?category=time`.
+
 Search by name, English alias or Chinese keyword such as `时间戳`, `正则` or `去重`. Press **⌘ K** or **Ctrl K** on any page, use the arrow keys to choose a tool and press Enter. Escape closes the picker. Star a tool to pin it to the home page. Only favorites and the last six tool paths are stored locally. Use Clear recent to remove the history.
+
+On narrow screens, paired editors stack vertically. Tap **Result** or **Preview** beside the input heading to jump to the output. Text Utilities and Data Masking have expandable settings on phones. Open files from the file picker or drop them into supported tools.
 
 See [TODO.md](TODO.md) for the release checklist.
 
 | Category | Tool | Route | Description |
 |----------|------|-------|-------------|
-| Development | JSON Formatter | `/tool/json-format` | Format, validate, escape and unescape JSON without losing large integers |
-| Development | JSON Diff | `/tool/json-diff` | Compare JSON structures and inspect changes by path |
-| Development | JSON to Types | `/tool/json-types` | Generate TypeScript interfaces, Go structs and Java records |
-| Development | JSONPath Tester | `/tool/json-path` | Query JSON by path and preview matching values in a table |
-| Development | JSON ↔ YAML | `/tool/json-yaml` | Convert JSON and YAML configuration files in either direction |
-| Development | CSV ↔ JSON | `/tool/csv-json` | Convert CSV, TSV and spreadsheet rows to or from JSON |
-| Development | SQL Formatter | `/tool/sql-format` | Format SQL queries with dialect support |
-| Development | Regex Tester | `/tool/regex-tester` | Test JavaScript patterns, inspect groups and preview replacements |
-| Development | cURL to Code | `/tool/curl-converter` | Convert cURL to Fetch, Axios, Python, Go or Java without sending requests |
-| Development | Log Viewer | `/tool/log-viewer` | Filter local logs by level, time, trace ID or regex and export matches |
-| Development | Timestamp | `/tool/timestamp` | Convert timestamps and dates in batches across time zones |
-| Development | Cron Parser | `/tool/cron-parser` | Explain cron schedules and preview runs by time zone |
-| Development | UUID | `/tool/uuid` | Generate UUID v4 in various formats |
-| Development | Snowflake ID Parser | `/tool/snowflake` | Decode timestamps, worker IDs and sequence bits with a custom epoch |
-| Development | JWT Decoder | `/tool/jwt-decoder` | Inspect JWT headers, payloads and expiration times |
-| Development | Byte Calculator | `/tool/byte-calc` | Convert between byte units (B/KB/MB/GB) |
-| Development | Number Base Converter | `/tool/base-converter` | Convert integers between binary, octal, decimal, hex and bases 2–36 |
-| Development | Byte Count | `/tool/byte-count` | Calculate string byte size in UTF-8/16/32 |
-| Encoding & hashing | Base64 Encode/Decode | `/tool/base64` | Encode/decode text or files to Base64 |
-| Encoding & hashing | URL Encode/Decode | `/tool/url-encode-decode` | Encode or decode components and edit URL query parameters |
-| Encoding & hashing | Unicode/Chinese | `/tool/unicode-zh` | Convert between Unicode and Chinese |
-| Encoding & hashing | MD5 | `/tool/md5` | Calculate MD5 checksums for files or hash text with optional HMAC |
-| Encoding & hashing | SHA256 | `/tool/sha256` | Calculate SHA256 checksums for files or hash text with optional HMAC |
-| Encoding & hashing | Random Password Generator | `/tool/random-chars` | Generate random passwords and strings |
-| Encoding & hashing | Core Values Encoder | `/tool/core-values-encoder` | Encode/decode text with core socialist values |
-| Text & documents | Markdown Preview | `/tool/markdown-preview` | Edit Markdown on the left, preview on the right |
-| Text & documents | Text Diff | `/tool/text-diff` | Compare two texts and highlight differences |
-| Text & documents | Text Utilities | `/tool/text-utilities` | Clean, sort and deduplicate lines or export SQL lists and JSON arrays |
-| Text & documents | Data Masking | `/tool/data-masking` | Mask sensitive fields in JSON and text, then review before sharing |
-| Text & documents | Word Count | `/tool/word-count` | Count words, chars, lines and paragraphs |
-| Images | EXIF Info | `/tool/exif-info` | Inspect photo metadata and export a PNG without EXIF |
-| Images | Image Compress | `/tool/image-compress` | Resize, convert and compress images in batches |
-| Images | Color Converter | `/tool/color-converter` | Convert CSS colors and check text contrast against a background |
-| Images | QR Code | `/tool/qrcode` | Generate PNG or SVG codes and scan images or a camera feed |
-| Everyday | Beijing Time | `/tool/beijing-time` | Show the current Beijing time (UTC+8) with second and millisecond precision |
-| Everyday | Date Calculator | `/tool/date-calculator` | Count days and weekdays or add and subtract calendar dates |
+| JSON & Data | JSON Formatter | `/tool/json-format` | Format, validate, escape and unescape JSON without losing large integers |
+| JSON & Data | JSON Diff | `/tool/json-diff` | Compare JSON structures and inspect changes by path |
+| JSON & Data | JSON to Types | `/tool/json-types` | Generate TypeScript interfaces, Go structs and Java records |
+| JSON & Data | JSONPath Tester | `/tool/json-path` | Query JSON by path and preview matching values in a table |
+| JSON & Data | JSON ↔ YAML | `/tool/json-yaml` | Convert JSON and YAML configuration files in either direction |
+| JSON & Data | CSV ↔ JSON | `/tool/csv-json` | Convert CSV, TSV and spreadsheet rows to or from JSON |
+| JSON & Data | SQL Formatter | `/tool/sql-format` | Format SQL queries with dialect support |
+| Web & API | cURL to Code | `/tool/curl-converter` | Convert cURL to Fetch, Axios, Python, Go or Java without sending requests |
+| Web & API | URL Encode/Decode | `/tool/url-encode-decode` | Encode or decode components and edit URL query parameters |
+| Web & API | JWT Decoder | `/tool/jwt-decoder` | Inspect JWT headers, payloads and expiration times |
+| Web & API | Log Viewer | `/tool/log-viewer` | Filter local logs by level, time, trace ID or regex and export matches |
+| Text & Documents | Text Utilities | `/tool/text-utilities` | Clean, sort and deduplicate lines or export SQL lists and JSON arrays |
+| Text & Documents | Regex Tester | `/tool/regex-tester` | Test JavaScript patterns, inspect groups and preview replacements |
+| Text & Documents | Text Diff | `/tool/text-diff` | Compare two texts and highlight differences |
+| Text & Documents | Markdown Preview | `/tool/markdown-preview` | Edit Markdown and preview the rendered document |
+| Text & Documents | Word Count | `/tool/word-count` | Count words, chars, lines and paragraphs |
+| Text & Documents | Data Masking | `/tool/data-masking` | Mask sensitive fields in JSON and text, then review before sharing |
+| Encoding & Hashing | Base64 Encode/Decode | `/tool/base64` | Encode/decode text or files to Base64 |
+| Encoding & Hashing | Unicode/Chinese | `/tool/unicode-zh` | Convert between Unicode and Chinese |
+| Encoding & Hashing | MD5 | `/tool/md5` | Calculate MD5 checksums for files or hash text with optional HMAC |
+| Encoding & Hashing | SHA256 | `/tool/sha256` | Calculate SHA256 checksums for files or hash text with optional HMAC |
+| Encoding & Hashing | Random Password Generator | `/tool/random-chars` | Generate random passwords and strings |
+| Encoding & Hashing | Core Values Encoder | `/tool/core-values-encoder` | Encode/decode text with core socialist values |
+| Date & Time | Timestamp | `/tool/timestamp` | Convert timestamps and dates in batches across time zones |
+| Date & Time | Date Calculator | `/tool/date-calculator` | Count days and weekdays or add and subtract calendar dates |
+| Date & Time | Cron Parser | `/tool/cron-parser` | Explain cron schedules and preview runs by time zone |
+| Date & Time | Beijing Time | `/tool/beijing-time` | Show the current Beijing time (UTC+8) with second and millisecond precision |
+| IDs & Numbers | UUID | `/tool/uuid` | Generate UUIDs and convert between common formats |
+| IDs & Numbers | Snowflake ID Parser | `/tool/snowflake` | Decode timestamps, worker IDs and sequence bits with a custom epoch |
+| IDs & Numbers | Number Base Converter | `/tool/base-converter` | Convert integers between binary, octal, decimal, hex and bases 2–36 |
+| IDs & Numbers | Byte Calculator | `/tool/byte-calc` | Convert between byte units (B/KB/MB/GB) |
+| IDs & Numbers | Byte Count | `/tool/byte-count` | Calculate string byte size in UTF-8/16/32 |
+| Images & Color | Image Compress | `/tool/image-compress` | Resize, convert and compress images in batches |
+| Images & Color | EXIF Info | `/tool/exif-info` | Inspect photo metadata and export a PNG without EXIF |
+| Images & Color | Color Converter | `/tool/color-converter` | Convert CSS colors and check text contrast against a background |
+| Images & Color | QR Code | `/tool/qrcode` | Generate PNG or SVG codes and scan images or a camera feed |
 | Everyday | Noise Meter | `/tool/noise-meter` | Detect ambient noise level in decibels using microphone |
 | Everyday | Fuel Cost Calculator | `/tool/fuel-cost-calc` | Calculate vehicle fuel/electricity cost per kilometer |
 | Everyday | License Plate Simulator | `/tool/license-plate` | Generate simulated license plate numbers for testing and demo |
@@ -101,6 +105,7 @@ src/
   components/
     Layout/             # shared top navigation + responsive workspace
     ui/                 # Button, Input/Textarea, Card, ToolFields and FileDrop
+    ToolIcon.tsx        # tool icons and category colors
     ConversionEditor.tsx # file, paste, copy and download controls
     JsonViewer.tsx
     PageSkeleton.tsx    # Suspense fallback for lazy pages
@@ -110,7 +115,7 @@ src/
   data/
     toolData.ts         # grouped tool registry and search aliases
   lib/ / types/         # tool logic and shared types
-  workers/              # browser workers for regex and file checksums
+  workers/              # browser workers for regex, checksums, JSONPath, logs and masking
 tests/                  # Node test suite
 scripts/                # route prerendering
 worker/

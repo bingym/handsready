@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/Button';
-import { Textarea, Input } from '@/components/ui/Input';
-import { Output, ErrorText, Modes } from '@/components/ui/ToolFields';
+import { Input } from '@/components/ui/Input';
+import { EditorInput, EditorPair, Output, Modes } from '@/components/ui/ToolFields';
 import type { queryJson } from '@/lib/query';
 import { download } from '@/lib/download';
 
@@ -52,8 +52,7 @@ export function JsonPath() {
     ? { JSON: result.json, Lines: result.lines, 'SQL IN': result.sql, Paths: result.paths }[format]
     : '';
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">JSONPath Tester</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap gap-2">
         <Input
           aria-label="JSONPath"
@@ -70,12 +69,6 @@ export function JsonPath() {
         >
           Example
         </Button>
-        <Button
-          disabled={!value}
-          onClick={() => download(new Blob([value]), format === 'JSON' ? 'matches.json' : 'matches.txt')}
-        >
-          Download
-        </Button>
       </div>
       <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
         Try{' '}
@@ -85,29 +78,40 @@ export function JsonPath() {
           </Button>
         ))}
       </div>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className="space-y-3">
-          <label className="block text-sm font-medium">
-            JSON input
-            <Textarea
-              className="mt-2 font-mono"
+      <EditorPair
+        result={
+          <div className="min-w-0 space-y-3">
+            <Output
+              title={result ? result.count + ' matches' : 'Matches'}
+              value={value}
               rows={13}
-              value={input}
-              spellCheck={false}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Paste JSON here"
+              actions={
+                <Button
+                  disabled={!value}
+                  onClick={() =>
+                    download(new Blob([value]), format === 'JSON' ? 'matches.json' : 'matches.txt')
+                  }
+                >
+                  Download
+                </Button>
+              }
             />
-          </label>
-          <ErrorText message={error} />
-          <p className="text-xs text-slate-500">
-            Numeric filters use JavaScript precision. Matched values retain the original digits.
-          </p>
-        </div>
-        <div className="min-w-0 space-y-3">
-          <Output title={result ? result.count + ' matches' : 'Matches'} value={value} rows={13} />
-          <Modes names={formats} value={format} onChange={setFormat} />
-        </div>
-      </div>
+            <Modes names={formats} value={format} onChange={setFormat} />
+          </div>
+        }
+      >
+        <EditorInput
+          title="JSON input"
+          rows={13}
+          value={input}
+          onChange={setInput}
+          error={error}
+          placeholder="Paste JSON here"
+        />
+        <p className="mt-2 text-xs text-slate-500">
+          Numeric filters use JavaScript precision. Matched values retain the original digits.
+        </p>
+      </EditorPair>
       {result && result.count > 0 && (
         <section className="space-y-2">
           <h2 className="text-sm font-semibold">

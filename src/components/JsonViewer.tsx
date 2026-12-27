@@ -15,7 +15,7 @@ export const JsonViewer = ({
 }: JsonViewerProps) => {
   if (data === null || data === undefined || (typeof data !== 'object' && !Array.isArray(data))) {
     return (
-      <div className={`json-viewer-container rounded-lg border p-4 overflow-auto h-full min-h-[500px] flex items-center justify-center ${
+      <div className={`json-viewer-container rounded-lg border p-4 overflow-auto h-[44svh] lg:h-[500px] flex items-center justify-center ${
         theme === 'dark' 
           ? 'bg-gray-900 border-gray-700 text-gray-400' 
           : 'bg-white border-gray-200 text-gray-500'
@@ -26,7 +26,7 @@ export const JsonViewer = ({
   }
 
   return (
-    <div className={`json-viewer-container rounded-lg border p-4 overflow-auto h-full min-h-[500px] ${
+    <div className={`json-viewer-container rounded-lg border p-4 overflow-auto h-[44svh] lg:h-[500px] ${
       theme === 'dark' 
         ? 'bg-gray-900 border-gray-700' 
         : 'bg-white border-gray-200'

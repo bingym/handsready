@@ -112,3 +112,17 @@ test('cron supports five or six fields, time zones and either day condition', ()
   assert.throws(() => previewCron('0 0', 'UTC', 1, 0));
   assert.throws(() => previewCron('0 0 * * *', 'Unknown/Zone', 1, 0));
 });
+
+test('category links have unique, stable URL slugs and match the documented tool groups', () => {
+  const docs = readFileSync('README.md', 'utf8');
+  const slugs = new Set();
+  for (const group of toolData) {
+    assert.match(group.Slug, /^[a-z][a-z0-9-]*$/);
+    assert(!slugs.has(group.Slug), group.Name);
+    slugs.add(group.Slug);
+    assert(group.Data.length, group.Name);
+    for (const tool of group.Data) {
+      assert(docs.includes(`| ${group.Name} | ${tool.Name} | \`${tool.Path}\` | ${tool.Description} |`), tool.Path);
+    }
+  }
+});

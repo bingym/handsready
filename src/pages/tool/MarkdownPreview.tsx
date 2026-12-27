@@ -2,13 +2,14 @@ import { useRef, useState } from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Components } from 'react-markdown';
-import { Textarea } from '@/components/ui/Input';
+import { Button } from '@/components/ui/Button';
+import { EditorPair, EditorInput, PanelHeader, CopyButton } from '@/components/ui/ToolFields';
 import { FileUp } from 'lucide-react';
 import { toast } from '@/lib/toast';
 
 const SAMPLE = `# Markdown Preview
 
-Left is **Markdown**, right is live preview.
+Edit **Markdown** to see the live preview.
 
 ## Features
 - GitHub Flavored Markdown (tables, task lists, strikethrough)
@@ -25,7 +26,7 @@ Left is **Markdown**, right is live preview.
 ## Task List
 
 - [x] Write markdown
-- [ ] Preview on the right
+- [ ] Review the preview
 
 ## Code
 
@@ -34,12 +35,15 @@ const hello = 'world';
 console.log(hello);
 \`\`\`
 
-> Tip: drag a \`.md\` file onto the left pane to open it.
+> Tip: drag a \`.md\` file into the editor to open it.
 `;
 
 const components: Components = {
-  h1: ({ children }) => <h1 className="text-3xl font-bold mb-4 pb-2 border-b border-gray-200">{children}</h1>,
-  h2: ({ children }) => <h2 className="text-2xl font-semibold mt-6 mb-3 pb-2 border-b border-gray-200">{children}</h2>,
+  h1: ({ children }) => <h2 className="text-2xl font-semibold mb-4 pb-2 border-b">{children}</h2>,
+  input: ({ checked }) => <input type="checkbox" disabled checked={checked} aria-label="Task completed" />,
+  h2: ({ children }) => (
+    <h2 className="text-2xl font-semibold mt-6 mb-3 pb-2 border-b border-gray-200">{children}</h2>
+  ),
   h3: ({ children }) => <h3 className="text-xl font-semibold mt-5 mb-2">{children}</h3>,
   h4: ({ children }) => <h4 className="text-lg font-semibold mt-4 mb-2">{children}</h4>,
   p: ({ children }) => <p className="mb-3 text-gray-800 leading-relaxed">{children}</p>,
@@ -72,13 +76,19 @@ const components: Components = {
     if (isBlock) {
       return <code className="text-sm font-mono">{children}</code>;
     }
-    return <code className="font-mono text-sm bg-gray-100 text-pink-600 px-1.5 py-0.5 rounded">{children}</code>;
+    return (
+      <code className="font-mono text-sm bg-gray-100 text-pink-600 px-1.5 py-0.5 rounded">{children}</code>
+    );
   },
   pre: ({ children }) => (
-    <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg font-mono text-sm overflow-x-auto mb-4">{children}</pre>
+    <pre className="bg-gray-900 text-gray-100 p-4 rounded-lg font-mono text-sm overflow-x-auto mb-4">
+      {children}
+    </pre>
   ),
   blockquote: ({ children }) => (
-    <blockquote className="border-l-4 border-gray-300 pl-4 py-1 mb-4 text-gray-600 italic">{children}</blockquote>
+    <blockquote className="border-l-4 border-gray-300 pl-4 py-1 mb-4 text-gray-600 italic">
+      {children}
+    </blockquote>
   ),
   hr: () => <hr className="border-gray-200 my-6" />,
   table: ({ children }) => (
@@ -87,7 +97,9 @@ const components: Components = {
     </div>
   ),
   thead: ({ children }) => <thead className="bg-gray-100">{children}</thead>,
-  th: ({ children }) => <th className="border border-gray-300 px-3 py-2 text-left font-semibold">{children}</th>,
+  th: ({ children }) => (
+    <th className="border border-gray-300 px-3 py-2 text-left font-semibold">{children}</th>
+  ),
   td: ({ children }) => <td className="border border-gray-300 px-3 py-2">{children}</td>,
   img: ({ src, alt }) => <img src={src} alt={alt ?? ''} className="max-w-full rounded-lg my-4" />,
 };
@@ -95,6 +107,7 @@ const components: Components = {
 export const MarkdownPreview = () => {
   const [markdown, setMarkdown] = useState(SAMPLE);
   const [isDragging, setIsDragging] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
   const dragCounterRef = useRef(0);
 
   const openFile = (file: File) => {
@@ -141,51 +154,65 @@ export const MarkdownPreview = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 lg:h-[calc(100dvh-8rem)] lg:min-h-[420px]">
-      <h1 className="text-3xl font-bold shrink-0">Markdown Preview</h1>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1 min-h-0">
-        <div className="flex flex-col min-h-0">
-          <label className="block text-sm font-medium text-gray-700 mb-2 shrink-0">Markdown</label>
-          <div
-            className="relative flex-1 min-h-0 flex flex-col min-h-[60vh] lg:min-h-0"
-            onDragEnter={handleDragEnter}
-            onDragOver={handleDragOver}
-            onDragLeave={handleDragLeave}
-            onDrop={handleDrop}
-          >
-            <Textarea
-              value={markdown}
-              onChange={(e) => setMarkdown(e.target.value)}
-              placeholder="Type Markdown on the left, preview on the right... (or drag a .md file here)"
-              className={`w-full flex-1 h-full font-mono text-sm resize-none ${isDragging ? 'ring-2 ring-blue-500 ring-offset-2' : ''}`}
-            />
-            {isDragging && (
-              <div className="absolute inset-0 bg-blue-50 bg-opacity-90 border-2 border-dashed border-blue-500 rounded-md flex items-center justify-center z-10 pointer-events-none">
-                <div className="text-center">
-                  <FileUp className="w-12 h-12 text-blue-500 mx-auto mb-2" />
-                  <div className="text-blue-700 font-medium">Drop file here to open</div>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <div className="flex flex-col min-h-0">
-          <label className="block text-sm font-medium text-gray-700 mb-2 shrink-0">Preview</label>
-          <div className="flex-1 min-h-0 min-h-[60vh] lg:min-h-0 overflow-auto rounded-md border border-gray-300 bg-white px-5 py-4">
-            {markdown ? (
-              <Markdown remarkPlugins={[remarkGfm]} components={components}>
-                {markdown}
-              </Markdown>
-            ) : (
-              <div className="h-full flex items-center justify-center text-gray-400 text-sm">
-                Preview will appear here...
-              </div>
-            )}
-          </div>
-        </div>
+    <div className="space-y-4 sm:space-y-5">
+      <div className="flex flex-wrap gap-2">
+        <input
+          type="file"
+          ref={picker}
+          accept=".md,.markdown,.txt"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            if (file) openFile(file);
+          }}
+        />
+        <Button onClick={() => picker.current?.click()}>
+          <FileUp size={16} />
+          Open file
+        </Button>
+        <Button onClick={() => setMarkdown(SAMPLE)}>Example</Button>
+        <CopyButton value={markdown} />
       </div>
+      <EditorPair
+        jumpLabel="Preview"
+        result={
+          <div className="space-y-2">
+            <PanelHeader>Preview</PanelHeader>
+            <div className="h-[65svh] lg:h-[max(25rem,calc(100dvh-21rem))] overflow-auto rounded-lg border bg-white p-4">
+              {markdown ? (
+                <Markdown remarkPlugins={[remarkGfm]} components={components}>
+                  {markdown}
+                </Markdown>
+              ) : (
+                <p className="text-sm text-slate-500">Preview will appear here</p>
+              )}
+            </div>
+          </div>
+        }
+      >
+        <div
+          className="relative"
+          onDragEnter={handleDragEnter}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+        >
+          <EditorInput
+            editorClass="lg:h-[max(25rem,calc(100dvh-21rem))]"
+            title="Markdown"
+            rows={20}
+            value={markdown}
+            onChange={setMarkdown}
+            placeholder="Type Markdown or drop a .md file here"
+          />
+          {isDragging && (
+            <div className="pointer-events-none absolute inset-0 grid place-items-center rounded-lg border-2 border-dashed bg-slate-100/95">
+              Drop file here
+            </div>
+          )}
+        </div>
+      </EditorPair>
     </div>
   );
 };

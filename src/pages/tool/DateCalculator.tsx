@@ -29,8 +29,7 @@ export function DateCalculator() {
   const span = start && end ? calculate(() => interval(start, end)) : undefined;
   const shifted = start ? calculate(() => shiftDate(start, amount, unit)) : undefined;
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
-      <h1 className="text-3xl font-bold">Date Calculator</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-end gap-2">
         <label className="text-sm font-medium">
           Start date

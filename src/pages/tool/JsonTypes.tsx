@@ -28,8 +28,7 @@ export function JsonTypes() {
     }
   }, [input, language, root]);
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">JSON to Types</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-center gap-4">
         <Modes<Language> names={['TypeScript', 'Go', 'Java']} value={language} onChange={setLanguage} />
         <label className="flex items-center gap-2 text-sm">
@@ -37,14 +36,6 @@ export function JsonTypes() {
           <Input className="w-40 font-mono" value={root} onChange={(e) => setRoot(e.target.value)} />
         </label>
       </div>
-      <p className="text-sm text-slate-600">
-        Types are inferred from all sample rows.{' '}
-        {language === 'Java'
-          ? 'Java 17 records use Jackson annotations for renamed keys. Non-object roots use a value wrapper.'
-          : language === 'Go'
-            ? 'Go 1.18+ structs use pointers for nullable or missing fields.'
-            : 'Missing fields are optional. JSON numbers map to number, including large IDs.'}
-      </p>
       <ConversionEditor
         from="JSON"
         to={language}
@@ -54,6 +45,14 @@ export function JsonTypes() {
         example={example}
         {...result}
       />
+      <p className="text-sm text-slate-600">
+        Types are inferred from all sample rows.{' '}
+        {language === 'Java'
+          ? 'Java 17 records use Jackson annotations for renamed keys. Non-object roots use a value wrapper.'
+          : language === 'Go'
+            ? 'Go 1.18+ structs use pointers for nullable or missing fields.'
+            : 'Missing fields are optional. JSON numbers map to number, including large IDs.'}
+      </p>
     </div>
   );
 }

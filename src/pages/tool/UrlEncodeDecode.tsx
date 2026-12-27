@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea } from '@/components/ui/Input';
-import { CopyButton, ErrorText, Modes, Output } from '@/components/ui/ToolFields';
+import { CopyButton, ErrorText, Modes, Output, EditorPair, EditorInput } from '@/components/ui/ToolFields';
 
 type Mode = 'Encode' | 'Decode' | 'Parse URL';
 
@@ -17,8 +17,7 @@ export function UrlEncodeDecode() {
     }
   }, [mode, input]);
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">URL Encode/Decode</h1>
+    <div className="space-y-4 sm:space-y-5">
       <Modes<Mode>
         names={['Encode', 'Decode', 'Parse URL']}
         value={mode}
@@ -30,26 +29,23 @@ export function UrlEncodeDecode() {
       {mode === 'Parse URL' ? (
         <UrlEditor input={input} onChange={setInput} />
       ) : (
-        <div className="grid gap-5 lg:grid-cols-2">
-          <label className="space-y-2 text-sm font-medium">
-            <span className="flex h-7 items-center">
-              {mode === 'Encode' ? 'Input text' : 'URL encoded string'}
-            </span>
-            <Textarea
-              rows={20}
-              className="font-mono"
-              value={input}
-              placeholder={'Enter text to ' + mode.toLowerCase()}
-              onChange={(e) => setInput(e.target.value)}
+        <EditorPair
+          result={
+            <Output
+              title={mode === 'Encode' ? 'URL encoded string' : 'Decoded text'}
+              rows={16}
+              value={output ?? ''}
             />
-            {output === null && <ErrorText message="Invalid input. Check the encoding and try again." />}
-          </label>
-          <Output
-            title={mode === 'Encode' ? 'URL encoded string' : 'Decoded text'}
-            rows={20}
-            value={output ?? ''}
+          }
+        >
+          <EditorInput
+            title={mode === 'Encode' ? 'Input text' : 'URL encoded string'}
+            value={input}
+            onChange={setInput}
+            placeholder={'Enter text to ' + mode.toLowerCase()}
+            error={output === null ? 'Invalid input. Check the encoding and try again.' : undefined}
           />
-        </div>
+        </EditorPair>
       )}
     </div>
   );

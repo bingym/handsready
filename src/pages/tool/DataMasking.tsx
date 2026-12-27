@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Input, Textarea } from '@/components/ui/Input';
-import { CopyButton, ErrorText, Modes } from '@/components/ui/ToolFields';
+import { MobileOptions, CopyButton, ErrorText, Modes } from '@/components/ui/ToolFields';
 import { rules, type Rule, type MaskOptions } from '@/lib/mask';
 import { download } from '@/lib/download';
 
@@ -69,8 +69,7 @@ export function DataMasking() {
     worker.postMessage({ input, options });
   }
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Data Masking</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-center gap-2">
         <Modes names={['JSON', 'Text'] as const} value={options.mode} onChange={(mode) => update({ mode })} />
         <Button
@@ -90,8 +89,8 @@ export function DataMasking() {
           Clear
         </Button>
       </div>
-      <div className="space-y-4 rounded-lg border bg-white p-4 text-sm">
-        <div className="flex flex-wrap gap-4">
+      <MobileOptions label={'Masking rules · ' + options.enabled.length + ' enabled'}>
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
           {all.map((key) => (
             <label key={key} className="flex items-center gap-2">
               <input
@@ -131,7 +130,7 @@ export function DataMasking() {
             />
           </label>
         </div>
-      </div>
+      </MobileOptions>
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="space-y-3">
           <label className="block text-sm font-medium">

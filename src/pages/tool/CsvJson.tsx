@@ -22,8 +22,7 @@ export function CsvJson() {
   }, [input, toJson, delimiter, header, protect]);
   const { data, error } = result;
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">CSV ↔ JSON</h1>
+    <div className="space-y-4 sm:space-y-5">
       <Modes
         names={directions}
         value={mode}

@@ -34,3 +34,13 @@
 - [x] Data masking with a review step
 - [x] Configurable Snowflake ID parser
 - [x] Favorites, recent tools and keyboard navigation
+
+## Fourth release · navigation and responsive tools
+
+- [x] 01 Regroup all 39 tools by task, preserving URLs, search aliases and saved paths
+- [x] 02 Make category filters, favorites, history and quick search easy to use on narrow screens
+- [x] 03 Share a category link, icon, title, description and responsive workspace across all tools
+- [x] 04 Standardize touch targets, focus, form controls, modes, panel headings and copy feedback
+- [x] 05 Align input and result actions, simplify long editors and make results easy to reach on phones
+- [x] 06 Check specialized views, long content, file controls, tables, clocks and calculators on mobile
+- [ ] 07 Update contributor and user docs, add regression checks and verify builds and browser flows

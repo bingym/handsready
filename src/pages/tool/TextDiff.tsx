@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Textarea } from '@/components/ui/Input';
+import { EditorInput } from '@/components/ui/ToolFields';
 import { Button } from '@/components/ui/Button';
 import { X, FileText } from 'lucide-react';
 
@@ -214,57 +214,23 @@ export const TextDiff = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Text Diff</h1>
-        {(left || right) && (
-          <Button onClick={handleClear} variant="outline" className="flex items-center gap-2">
-            <X className="w-4 h-4" />
-            Clear All
-          </Button>
-        )}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Left Text */}
-        <div className="space-y-2">
-          <label className="block text-sm font-medium text-gray-700">
-            Text 1 (Original)
-          </label>
-          <Textarea
-            rows={20}
-            value={left}
-            onChange={(e) => setLeft(e.target.value)}
-            placeholder="Enter first text to compare..."
-            className="w-full font-mono text-sm"
-          />
-        </div>
-
-        {/* Right Text */}
-        <div className="space-y-2">
-          <label className="block text-sm font-medium text-gray-700">
-            Text 2 (Modified)
-          </label>
-          <Textarea
-            rows={20}
-            value={right}
-            onChange={(e) => setRight(e.target.value)}
-            placeholder="Enter second text to compare..."
-            className="w-full font-mono text-sm"
-          />
-        </div>
+    <div className="space-y-4 sm:space-y-5">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+        <EditorInput title="Text 1 (Original)" value={left} onChange={setLeft} placeholder="Enter first text to compare..." rows={12} />
+        <EditorInput title="Text 2 (Modified)" value={right} onChange={setRight} placeholder="Enter second text to compare..." rows={12} />
       </div>
 
       {/* Diff Result */}
       {(left || right) && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-base font-semibold flex items-center gap-2">
               <FileText className="w-5 h-5" />
               Comparison Result
             </h2>
+            <Button onClick={handleClear}><X size={16} />Clear All</Button>
             {stats.total > 0 && (
-              <div className="flex gap-4 text-sm text-gray-600">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-600">
                 <span className="text-gray-700">Total: <strong>{stats.total}</strong></span>
                 <span className="text-green-600">Same: <strong>{stats.same}</strong></span>
                 <span className="text-yellow-600">Modified: <strong>{stats.diff}</strong></span>
@@ -275,14 +241,14 @@ export const TextDiff = () => {
           </div>
 
           <div className="border border-gray-300 rounded-lg overflow-hidden bg-white">
-            <div className="max-h-[600px] overflow-auto">
+            <div className="max-h-[70svh] overflow-auto">
               <div className="min-w-full">
                 {diffLines.length === 0 ? (
                   <div className="p-8 text-center text-gray-500">
                     <p>Enter text in both fields to see the comparison</p>
                   </div>
                 ) : (
-                  <table className="w-full border-collapse font-mono text-sm">
+                  <table className="w-full min-w-[30rem] border-collapse font-mono text-sm whitespace-pre-wrap">
                     <thead className="sticky top-0 bg-gray-50 border-b border-gray-200 z-10">
                       <tr>
                         <th className="px-3 py-2 text-left text-xs font-semibold text-gray-600 w-20">Line 1</th>

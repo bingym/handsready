@@ -9,10 +9,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'default', asChild, children, ...props }, ref) => {
     const variants = {
-      default: 'bg-white text-gray-900 border border-gray-300 hover:bg-gray-50',
-      primary: 'bg-gray-900 text-white hover:bg-gray-800',
-      secondary: 'bg-gray-200 text-gray-900 hover:bg-gray-300',
-      outline: 'border border-gray-300 bg-white hover:bg-gray-50',
+      default: 'bg-white text-slate-900 border border-slate-300 hover:bg-slate-50',
+      primary: 'bg-slate-900 text-white hover:bg-slate-800',
+      secondary: 'bg-slate-200 text-slate-900 hover:bg-slate-300',
+      outline: 'border border-slate-300 bg-white hover:bg-slate-50',
     };
 
     if (asChild) {
@@ -21,10 +21,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <button
+        type="button"
         className={cn(
-          'px-3.5 py-2 rounded-md text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
+          'inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
           variants[variant],
-          className
+          className,
         )}
         ref={ref}
         {...props}
@@ -32,7 +33,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {children}
       </button>
     );
-  }
+  },
 );
 
 Button.displayName = 'Button';

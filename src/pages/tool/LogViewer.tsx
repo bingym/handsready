@@ -93,8 +93,7 @@ export function LogViewer() {
   }, [request]);
   const { result, error } = reply?.request === request ? reply : {};
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Log Viewer</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="grid gap-4 lg:grid-cols-2">
         <FileDrop onFile={setFile} hint="Drop a local UTF-8 log, text or JSON Lines file" />
         <div className="min-w-0 space-y-2">
@@ -141,12 +140,12 @@ export function LogViewer() {
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <Input
           aria-label="Filter lines"
-          className="min-w-48 flex-1"
+          className="basis-full sm:min-w-48 sm:flex-1"
           placeholder="Keyword or trace ID"
           value={filter.search}
           onChange={(e) => setFilter({ ...filter, search: e.target.value })}
         />
-        <label>
+        <label className="flex items-center gap-2">
           <input
             type="checkbox"
             checked={filter.regex}

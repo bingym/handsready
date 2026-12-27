@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DateTime } from 'luxon';
-import { Input, Textarea } from '@/components/ui/Input';
-import { Output, Modes } from '@/components/ui/ToolFields';
+import { Input } from '@/components/ui/Input';
+import { Output, Modes, EditorPair, EditorInput } from '@/components/ui/ToolFields';
 import { batchTimes, dateToEpoch, scales, timestampText, type Unit } from '@/lib/timestamp';
 
 const zones = [
@@ -26,15 +26,15 @@ function CurrentTime() {
     return () => clearInterval(interval);
   }, []);
   return (
-    <div className="grid gap-4 rounded-xl border bg-white p-5 sm:grid-cols-3">
+    <div className="grid gap-1.5 rounded-xl border bg-white p-3 sm:grid-cols-3 sm:gap-4 sm:p-5">
       {Object.entries({
         'Current local time': now ? DateTime.fromMillis(now).toFormat('yyyy-MM-dd HH:mm:ss') : '--:--:--',
         Seconds: now ? Math.floor(now / 1000) : '—',
         Milliseconds: now ?? '—',
       }).map(([name, value]) => (
-        <div key={name}>
+        <div key={name} className="flex flex-wrap items-center justify-between gap-x-2 sm:block">
           <div className="text-sm text-slate-500">{name}</div>
-          <div className="mt-1 font-mono text-lg font-semibold break-words">{value}</div>
+          <div className="font-mono text-sm font-semibold sm:mt-1 sm:text-lg">{value}</div>
         </div>
       ))}
     </div>
@@ -82,14 +82,13 @@ export function Timestamp() {
     }
   }, [date, zone]);
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">Timestamp Converter</h1>
+    <div className="space-y-4 sm:space-y-5">
       <CurrentTime />
       <Modes names={modes} value={mode} onChange={setMode} />
-      <div className="flex flex-wrap items-center gap-4 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
         <label className="flex flex-wrap items-center gap-2">
           Time zone
-          <Input list="timezones" value={zone} onChange={(e) => setZone(e.target.value)} className="w-56" />
+          <Input list="timezones" value={zone} onChange={(e) => setZone(e.target.value)} className="w-48" />
         </label>
         <datalist id="timezones">
           {['local', ...zones].map((z) => (
@@ -144,19 +143,16 @@ export function Timestamp() {
           </div>
         </div>
       ) : (
-        <div className="grid gap-5 lg:grid-cols-2">
-          <label className="block text-sm font-medium">
-            <span className="flex h-7 items-center">{reverse ? 'Dates' : 'Timestamps'} · one per line</span>
-            <Textarea
-              className="mt-2 font-mono"
-              rows={16}
-              value={text}
-              onChange={(e) => (reverse ? setBatchDates : setBatch)(e.target.value)}
-              placeholder={reverse ? '2024-01-01 00:00:00' : '1704067200000'}
-            />
-          </label>
-          <Output title={reverse ? 'Milliseconds' : 'Dates and times'} value={output} rows={16} />
-        </div>
+        <EditorPair
+          result={<Output title={reverse ? 'Milliseconds' : 'Dates and times'} value={output} rows={16} />}
+        >
+          <EditorInput
+            title={(reverse ? 'Dates' : 'Timestamps') + ' · one per line'}
+            value={text}
+            onChange={reverse ? setBatchDates : setBatch}
+            placeholder={reverse ? '2024-01-01 00:00:00' : '1704067200000'}
+          />
+        </EditorPair>
       )}
     </div>
   );

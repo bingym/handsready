@@ -18,8 +18,7 @@ export function BaseConverter() {
     }
   }, [field, base]);
   return (
-    <div className="mx-auto max-w-4xl space-y-5">
-      <h1 className="text-3xl font-bold">Number Base Converter</h1>
+    <div className="space-y-4 sm:space-y-5">
       <p className="text-sm text-slate-600">
         Edit any field to convert an integer. Binary, octal and hex accept 0b, 0o and 0x prefixes
         respectively.
@@ -40,7 +39,7 @@ export function BaseConverter() {
                   <select
                     aria-label="Custom base"
                     value={custom}
-                    className="rounded-md border px-2 text-sm"
+                    className="shrink-0 rounded-lg border px-2 text-sm"
                     onChange={(e) => setCustom(Number(e.target.value))}
                   >
                     {Array.from({ length: 35 }, (_, i) => (

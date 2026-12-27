@@ -29,18 +29,17 @@ export function Snowflake() {
     }
   }, [input, layout]);
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
-      <h1 className="text-3xl font-bold">Snowflake ID Parser</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex gap-2">
         <Input
           aria-label="Snowflake ID"
           className="min-w-0 font-mono"
           inputMode="numeric"
-          placeholder="Paste a decimal Snowflake ID"
+          placeholder="Snowflake ID"
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
-        <Button onClick={() => setInput('1750000000123456789')}>Example</Button>
+        <Button className="shrink-0" onClick={() => setInput('1750000000123456789')}>Example</Button>
       </div>
       <section className="space-y-4 rounded-xl border bg-white p-4 text-sm">
         <div className="flex flex-wrap items-center gap-2">

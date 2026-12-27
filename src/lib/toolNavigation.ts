@@ -10,7 +10,7 @@ const searchIndex = new Map(
       (tool) =>
         [
           tool.Path,
-          [tool.Name, tool.Description, tool.Path, group.Name, ...(tool.Keywords ?? [])]
+          [tool.Name, tool.Description, tool.Path, group.Name, group.Keywords, ...(tool.Keywords ?? [])]
             .join(' ')
             .toLowerCase(),
         ] as const,

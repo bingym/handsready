@@ -48,8 +48,7 @@ export function CronParser() {
     }
   }, [expression, zone, count, now]);
   return (
-    <div className="mx-auto max-w-5xl space-y-5">
-      <h1 className="text-3xl font-bold">Cron Parser</h1>
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap gap-2">
         {Object.entries(presets).map(([label, value]) => (
           <Button

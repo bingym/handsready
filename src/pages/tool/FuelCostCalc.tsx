@@ -39,15 +39,11 @@ export const FuelCostCalc = () => {
   const labels = FUEL_LABELS[fuelType];
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">汽车能耗计算</h1>
-      </div>
-
+    <div className="space-y-4 sm:space-y-5">
       {/* Fuel type selector */}
       <div className="flex items-center gap-3">
         <button
-          onClick={() => setFuelType('gasoline')}
+          aria-pressed={fuelType === 'gasoline'} onClick={() => setFuelType('gasoline')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-all ${
             fuelType === 'gasoline'
               ? 'border-gray-900 bg-gray-900 text-white shadow-sm'
@@ -58,7 +54,7 @@ export const FuelCostCalc = () => {
           燃油
         </button>
         <button
-          onClick={() => setFuelType('electric')}
+          aria-pressed={fuelType === 'electric'} onClick={() => setFuelType('electric')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg border text-sm font-medium transition-all ${
             fuelType === 'electric'
               ? 'border-gray-900 bg-gray-900 text-white shadow-sm'
@@ -74,7 +70,7 @@ export const FuelCostCalc = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Consumption input */}
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-gray-700">
+          <label htmlFor="consumption" className="block text-sm font-medium text-gray-700">
             {labels.consumptionLabel}
           </label>
           <div className="relative">
@@ -82,9 +78,9 @@ export const FuelCostCalc = () => {
               type="number"
               step="0.01"
               min="0"
-              value={values.consumption}
+              id="consumption" inputMode="decimal" value={values.consumption}
               onChange={e => setValues(prev => ({ ...prev, consumption: e.target.value }))}
-              className="pl-3 pr-12 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="pl-3 pr-24 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               placeholder="例如: 8"
             />
             <div className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-gray-400 pointer-events-none">
@@ -98,7 +94,7 @@ export const FuelCostCalc = () => {
 
         {/* Price input */}
         <div className="space-y-2">
-          <label className="block text-sm font-medium text-gray-700">
+          <label htmlFor="price" className="block text-sm font-medium text-gray-700">
             {labels.priceLabel}
           </label>
           <div className="relative">
@@ -109,7 +105,7 @@ export const FuelCostCalc = () => {
               type="number"
               step="0.01"
               min="0"
-              value={values.price}
+              id="price" inputMode="decimal" value={values.price}
               onChange={e => setValues(prev => ({ ...prev, price: e.target.value }))}
               className="pl-7 pr-12 [-moz-appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               placeholder="例如: 8"

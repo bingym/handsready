@@ -17,8 +17,7 @@ export function JsonYaml() {
     }
   }, [input, toJson]);
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">JSON ↔ YAML</h1>
+    <div className="space-y-4 sm:space-y-5">
       <Modes
         names={directions}
         value={mode}

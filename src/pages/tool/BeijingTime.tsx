@@ -167,12 +167,12 @@ export const BeijingTime = () => {
   }[status];
 
   const clock = (
-    <div className="font-mono text-5xl sm:text-7xl font-semibold tracking-tight text-gray-900 tabular-nums">
+    <div className="font-mono whitespace-nowrap text-[10vw] sm:text-7xl font-semibold tracking-tight text-gray-900 tabular-nums">
       {clockText}
       {showMilliseconds && (
-        <span className="ml-1 text-2xl sm:text-3xl font-normal text-gray-400">.{millisecondsText}</span>
+        <span className="ml-1 text-[5vw] sm:text-3xl font-normal text-gray-400">.{millisecondsText}</span>
       )}
-      {period && <span className="ml-2 text-xl sm:text-2xl font-normal text-gray-400">{period}</span>}
+      {period && <span className="ml-2 text-[4vw] sm:text-2xl font-normal text-gray-400">{period}</span>}
     </div>
   );
 
@@ -180,6 +180,7 @@ export const BeijingTime = () => {
     <div className="flex flex-wrap items-center justify-center gap-2">
       <div className="flex rounded-lg border border-gray-200 p-0.5">
         <button
+          aria-pressed={showMilliseconds}
           onClick={() => setShowMilliseconds(true)}
           className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
             showMilliseconds ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
@@ -188,6 +189,7 @@ export const BeijingTime = () => {
           毫秒
         </button>
         <button
+          aria-pressed={!showMilliseconds}
           onClick={() => setShowMilliseconds(false)}
           className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
             !showMilliseconds ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
@@ -198,6 +200,7 @@ export const BeijingTime = () => {
       </div>
       <div className="flex rounded-lg border border-gray-200 p-0.5">
         <button
+          aria-pressed={!use12Hour}
           onClick={() => setUse12Hour(false)}
           className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
             !use12Hour ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
@@ -206,6 +209,7 @@ export const BeijingTime = () => {
           24h
         </button>
         <button
+          aria-pressed={use12Hour}
           onClick={() => setUse12Hour(true)}
           className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors ${
             use12Hour ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
@@ -244,9 +248,10 @@ export const BeijingTime = () => {
     return (
       <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 bg-white px-6">
         <div className="text-xs font-medium tracking-[0.3em] text-gray-400 uppercase">北京时间 · UTC+8</div>
-        <div className="font-mono text-[15vw] leading-none font-semibold tracking-tight text-gray-900 tabular-nums">
+        <div className="font-mono text-[12vw] whitespace-nowrap leading-none font-semibold tracking-tight text-gray-900 tabular-nums">
           {clockText}
           {showMilliseconds && <span className="text-[5vw] font-normal text-gray-400">.{millisecondsText}</span>}
+          {period && <span className="ml-2 text-[4vw]">{period}</span>}
         </div>
         <div className="text-base text-gray-500">{dateText}</div>
         <Button variant="outline" onClick={() => setIsFullscreen(false)}>
@@ -260,9 +265,9 @@ export const BeijingTime = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold">北京时间</h1>
+        <span className="font-medium">北京时间</span>
         <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${statusBadge.className}`}>
           {statusBadge.icon}
           {statusBadge.label}
@@ -271,7 +276,7 @@ export const BeijingTime = () => {
 
       {/* 主时钟 */}
       <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
-        <div className="bg-gradient-to-b from-gray-50 to-white px-6 py-10 text-center sm:py-14">
+        <div className="bg-gradient-to-b from-gray-50 to-white px-2 py-7 text-center sm:py-14">
           <div className="mb-4 text-xs font-medium tracking-[0.25em] text-gray-400 uppercase">
             中国标准时间 CST · UTC+8
           </div>

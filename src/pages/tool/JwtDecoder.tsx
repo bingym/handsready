@@ -23,8 +23,7 @@ export function JwtDecoder() {
     return () => clearInterval(id);
   }, [result]);
   return (
-    <div className="space-y-5">
-      <h1 className="text-3xl font-bold">JWT Decoder</h1>
+    <div className="space-y-4 sm:space-y-5">
       <p className="text-sm text-slate-600">
         Decoded locally. Signature and claims are unverified. Do not use this preview to authorize access.
       </p>

@@ -1,5 +1,6 @@
+import { CopyButton } from '@/components/ui/ToolFields';
 import { useMemo, useState } from 'react';
-import { BatteryCharging, Car, Copy, Download, Shuffle } from 'lucide-react';
+import { BatteryCharging, Car, Download, Shuffle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { toast } from '@/lib/toast';
@@ -87,11 +88,6 @@ export const LicensePlate = () => {
     setSerial(nextSerial);
   };
 
-  const copyPlate = async () => {
-    await navigator.clipboard.writeText(plateText);
-    toast.success('Plate number copied');
-  };
-
   const downloadPlate = async () => {
     try {
       const [background, ...glyphs] = await Promise.all([
@@ -130,9 +126,9 @@ export const LicensePlate = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-bold">车牌模拟器</h1>
+        <span className="font-medium">车牌模拟器</span>
         <Button variant="outline" onClick={randomize} className="flex items-center gap-2">
           <Shuffle className="h-4 w-4" />
           随机生成
@@ -145,7 +141,7 @@ export const LicensePlate = () => {
           const active = plateType === type;
           return (
             <button
-              key={type}
+              key={type} aria-pressed={active}
               type="button"
               onClick={() => changeType(type)}
               className={`flex flex-1 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors sm:flex-none ${
@@ -215,10 +211,7 @@ export const LicensePlate = () => {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={copyPlate} className="flex items-center gap-2" disabled={serial.length !== config.serialLength}>
-          <Copy className="h-4 w-4" />
-          复制车牌号
-        </Button>
+        <CopyButton value={serial.length === config.serialLength ? plateText : ""} label="复制车牌号" />
         <Button variant="primary" onClick={downloadPlate} className="flex items-center gap-2" disabled={serial.length !== config.serialLength}>
           <Download className="h-4 w-4" />
           下载 PNG
