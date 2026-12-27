@@ -52,15 +52,7 @@ export default defineConfig({
             if (id.includes('react18-json-view')) {
               return 'json-viewer-vendor';
             }
-            // Other node_modules
-            return 'vendor';
-          }
-          // Route-based code splitting
-          if (id.includes('/src/components/JsonViewer')) {
-            return 'json-viewer';
-          }
-          if (id.includes('/src/pages/tool/')) {
-            return 'tool-pages';
+            // Keep optional libraries in the route or worker that uses them.
           }
         },
       },

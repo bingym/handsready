@@ -27,6 +27,12 @@ import { FuelCostCalc } from './pages/tool/FuelCostCalc';
 import { LicensePlate } from './pages/tool/LicensePlate';
 import { MarkdownPreview } from './pages/tool/MarkdownPreview';
 import { BeijingTime } from './pages/tool/BeijingTime';
+import { JwtDecoder } from './pages/tool/JwtDecoder';
+import { BaseConverter } from './pages/tool/BaseConverter';
+import { TextUtilities } from './pages/tool/TextUtilities';
+import { RegexTester } from './pages/tool/RegexTester';
+import { CronParser } from './pages/tool/CronParser';
+import { JsonDiff } from './pages/tool/JsonDiff';
 import { toolData } from './data/toolData';
 
 export const renderRoute = (url: string) => renderToString(
@@ -44,6 +50,12 @@ export const renderRoute = (url: string) => renderToString(
         <Route path="tool/core-values-encoder" element={<CoreValuesEncoder />} /><Route path="tool/noise-meter" element={<NoiseMeter />} /><Route path="tool/fuel-cost-calc" element={<FuelCostCalc />} />
         <Route path="tool/license-plate" element={<LicensePlate />} /><Route path="tool/markdown-preview" element={<MarkdownPreview />} />
         <Route path="tool/beijing-time" element={<BeijingTime />} />
+        <Route path="tool/jwt-decoder" element={<JwtDecoder />} />
+        <Route path="tool/base-converter" element={<BaseConverter />} />
+        <Route path="tool/text-utilities" element={<TextUtilities />} />
+        <Route path="tool/regex-tester" element={<RegexTester />} />
+        <Route path="tool/cron-parser" element={<CronParser />} />
+        <Route path="tool/json-diff" element={<JsonDiff />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

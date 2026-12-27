@@ -23,6 +23,7 @@ millisecond timestamp and forwards every other request to the `ASSETS` binding.
 pnpm install
 pnpm dev      # dev server, host 0.0.0.0
 pnpm lint     # eslint
+pnpm test     # Node 22.13+ built-in test runner with TypeScript stripping
 pnpm build    # tsc -b && Vite client/SSR builds + route prerender -> dist/
 pnpm deploy   # build + wrangler deploy
 ```
@@ -35,16 +36,22 @@ Always verify with `pnpm run build` after changing code.
 src/
   App.tsx               # all routes, all pages lazy-loaded via Suspense + PageSkeleton
   ssr.tsx               # build-time route renderer and per-route SEO metadata
-worker/
-  index.ts              # /api/time only; all other paths forwarded to static assets
-scripts/
-  prerender.mjs         # writes route HTML, sitemap.xml and robots.txt after Vite builds
   components/Layout/    # responsive AppLayout (top navigation + main Outlet)
-  components/ui/        # shared Button, Input/Textarea, Card — use these in tools
+  components/ui/        # Button, Input/Textarea, Card, ToolFields and FileDrop
+  components/           # shared HashTool, FileChecksum, QrReader and JsonViewer
   pages/tool/           # one .tsx per tool + ToolIndex.tsx (search + category tabs)
   pages/NotFound.tsx    # missing route, including static 404.html
-  data/toolData.ts      # tool registry: FuncGroup[] { Name, Data: [{ Name, Path, Description }] }
-  lib/toast.ts          # re-exports sonner toast — use for user feedback
+  data/toolData.ts      # grouped registry and English/Chinese search keywords
+  lib/                  # pure tool logic and toast.ts (Sonner)
+  workers/              # browser workers for regex and incremental checksums
+  types/                # registry types and browser subpath declarations
+worker/
+  index.ts              # /api/time only, all other paths forwarded to static assets
+scripts/
+  prerender.mjs         # route HTML, sitemap.xml and robots.txt
+tests/
+  tools.test.mjs        # tool logic and route coverage
+TODO.md                 # release checklist and backlog
 ```
 
 Path alias: `@` -> `src/` (see `vite.config.ts`).
@@ -54,11 +61,20 @@ Path alias: `@` -> `src/` (see `vite.config.ts`).
 1. Create `src/pages/tool/<Name>.tsx` exporting a named component
    (e.g. `export const FooBar = () => {...}`), reusing `@/components/ui/*` and `@/lib/toast`.
 2. Register lazy import + `<Route path="tool/<slug>" ...>` in `src/App.tsx` and the corresponding eager route in `src/ssr.tsx`
-   (tool pages are bundled into the `tool-pages` chunk via `vite.config.ts` `manualChunks`).
-3. Add `{ Name, Path, Description }` to the right group in `src/data/toolData.ts` and a Lucide icon in `ToolIndex.tsx`
-   (this drives the `/` and `/tool` index, search and SEO metadata).
+   (Vite keeps page imports split by route and groups selected shared dependencies in `vite.config.ts`).
+3. Add `{ Name, Path, Description, Keywords }` to the right group in `src/data/toolData.ts` and a Lucide icon in `ToolIndex.tsx`
+   (include Chinese search terms and English aliases. Name and description are also used for SEO).
 4. Update the Tools table in `README.md` and any relevant section of this file.
-5. Run `pnpm run build`.
+5. Run `pnpm test`, `pnpm lint` and `pnpm run build`.
+
+## Tool notes
+
+- JWT Decoder only inspects unverified claims. Keep tokens, file contents and pasted data local.
+- JSON Formatter and JSON Diff use `lossless-json`. Preserve exact numeric literals on export.
+- Number Base Converter uses BigInt. Text Utilities preserves string identifiers.
+- Cron Parser uses five fields or six with seconds first. Import the browser-safe parser subpath to avoid Node file APIs.
+- Regex Tester runs in a disposable worker with a timeout. MD5 and SHA256 share a file worker that reads 1 MiB at a time.
+- URL parsing lives in URL Encode/Decode. QR image decoding loads jsQR on demand inside QR Code.
 
 ## Conventions
 

@@ -3,6 +3,7 @@ export interface SingleFunc {
   Name: string;
   Path: string;
   Description?: string;
+  Keywords?: string[];
 }
 
 export interface FuncGroup {

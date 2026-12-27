@@ -4,6 +4,7 @@ import {
   ArrowRight, AudioLines, Binary, Braces, Calculator, CarFront, CaseSensitive,
   Clock3, Code2, Database, Diff, FileImage, FileText, Fingerprint, Gauge,
   Hash, ImageDown, KeyRound, Link2, QrCode, Search, ShieldCheck, Timer, Type, X,
+  KeySquare, ListFilter, Regex, CalendarClock, GitCompare,
   type LucideIcon,
 } from 'lucide-react';
 import { toolData } from '@/data/toolData';
@@ -12,6 +13,12 @@ const ALL = 'All tools';
 const categories = [ALL, ...toolData.map(group => group.Name)];
 const total = toolData.reduce((sum, group) => sum + group.Data.length, 0);
 const icons: Record<string, LucideIcon> = {
+  'jwt-decoder': KeySquare,
+  'base-converter': Binary,
+  'text-utilities': ListFilter,
+  'regex-tester': Regex,
+  'cron-parser': CalendarClock,
+  'json-diff': GitCompare,
   'json-format': Braces, 'sql-format': Database, timestamp: Timer, uuid: Fingerprint,
   'byte-calc': Calculator, 'byte-count': Binary, base64: Code2,
   'url-encode-decode': Link2, 'unicode-zh': Type, md5: Hash, sha256: ShieldCheck,
@@ -33,7 +40,7 @@ export const ToolIndex = () => {
       .map(group => ({
         ...group,
         Data: group.Data.filter(tool => {
-          const haystack = [tool.Name, tool.Description, tool.Path, group.Name].join(' ').toLowerCase();
+          const haystack = [tool.Name, tool.Description, tool.Path, group.Name, ...(tool.Keywords ?? [])].join(' ').toLowerCase();
           return words.every(word => haystack.includes(word));
         }),
       }))

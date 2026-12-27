@@ -34,6 +34,12 @@ const FuelCostCalc = lazy(() => import('./pages/tool/FuelCostCalc').then(m => ({
 const LicensePlate = lazy(() => import('./pages/tool/LicensePlate').then(m => ({ default: m.LicensePlate })));
 const MarkdownPreview = lazy(() => import('./pages/tool/MarkdownPreview').then(m => ({ default: m.MarkdownPreview })));
 const BeijingTime = lazy(() => import('./pages/tool/BeijingTime').then(m => ({ default: m.BeijingTime })));
+const JwtDecoder = lazy(() => import('./pages/tool/JwtDecoder').then(m => ({ default: m.JwtDecoder })));
+const BaseConverter = lazy(() => import('./pages/tool/BaseConverter').then(m => ({ default: m.BaseConverter })));
+const TextUtilities = lazy(() => import('./pages/tool/TextUtilities').then(m => ({ default: m.TextUtilities })));
+const RegexTester = lazy(() => import('./pages/tool/RegexTester').then(m => ({ default: m.RegexTester })));
+const CronParser = lazy(() => import('./pages/tool/CronParser').then(m => ({ default: m.CronParser })));
+const JsonDiff = lazy(() => import('./pages/tool/JsonDiff').then(m => ({ default: m.JsonDiff })));
 
 function App() {
   return (
@@ -68,6 +74,12 @@ function App() {
           <Route path="tool/markdown-preview" element={<Lazy><MarkdownPreview /></Lazy>} />
           <Route path="tool/beijing-time" element={<Lazy><BeijingTime /></Lazy>} />
 
+          <Route path="tool/jwt-decoder" element={<Lazy><JwtDecoder /></Lazy>} />
+          <Route path="tool/base-converter" element={<Lazy><BaseConverter /></Lazy>} />
+          <Route path="tool/text-utilities" element={<Lazy><TextUtilities /></Lazy>} />
+          <Route path="tool/regex-tester" element={<Lazy><RegexTester /></Lazy>} />
+          <Route path="tool/cron-parser" element={<Lazy><CronParser /></Lazy>} />
+          <Route path="tool/json-diff" element={<Lazy><JsonDiff /></Lazy>} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
