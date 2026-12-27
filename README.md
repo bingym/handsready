@@ -11,9 +11,11 @@ Search by name, English alias or Chinese keyword such as `时间戳`, `正则` o
 |----------|------|-------|-------------|
 | Development | JSON Formatter | `/tool/json-format` | Format, validate, escape and unescape JSON without losing large integers |
 | Development | JSON Diff | `/tool/json-diff` | Compare JSON structures and inspect changes by path |
+| Development | JSON ↔ YAML | `/tool/json-yaml` | Convert JSON and YAML configuration files in either direction |
+| Development | CSV ↔ JSON | `/tool/csv-json` | Convert CSV, TSV and spreadsheet rows to or from JSON |
 | Development | SQL Formatter | `/tool/sql-format` | Format SQL queries with dialect support |
 | Development | Regex Tester | `/tool/regex-tester` | Test JavaScript patterns, inspect groups and preview replacements |
-| Development | Timestamp | `/tool/timestamp` | Convert between timestamps and datetime |
+| Development | Timestamp | `/tool/timestamp` | Convert timestamps and dates in batches across time zones |
 | Development | Cron Parser | `/tool/cron-parser` | Explain cron schedules and preview runs by time zone |
 | Development | UUID | `/tool/uuid` | Generate UUID v4 in various formats |
 | Development | JWT Decoder | `/tool/jwt-decoder` | Inspect JWT headers, payloads and expiration times |
@@ -31,10 +33,12 @@ Search by name, English alias or Chinese keyword such as `时间戳`, `正则` o
 | Text & documents | Text Diff | `/tool/text-diff` | Compare two texts and highlight differences |
 | Text & documents | Text Utilities | `/tool/text-utilities` | Clean, sort and deduplicate lines or export SQL lists and JSON arrays |
 | Text & documents | Word Count | `/tool/word-count` | Count words, chars, lines and paragraphs |
-| Images | EXIF Info | `/tool/exif-info` | Extract EXIF metadata from images |
-| Images | Image Compress | `/tool/image-compress` | Compress images with quality control |
-| Images | QR Code | `/tool/qrcode` | Generate QR codes or read them from images and screenshots |
+| Images | EXIF Info | `/tool/exif-info` | Inspect photo metadata and export a PNG without EXIF |
+| Images | Image Compress | `/tool/image-compress` | Resize, convert and compress images in batches |
+| Images | Color Converter | `/tool/color-converter` | Convert CSS colors and check text contrast against a background |
+| Images | QR Code | `/tool/qrcode` | Generate PNG or SVG codes and scan images or a camera feed |
 | Everyday | Beijing Time | `/tool/beijing-time` | Show the current Beijing time (UTC+8) with second and millisecond precision |
+| Everyday | Date Calculator | `/tool/date-calculator` | Count days and weekdays or add and subtract calendar dates |
 | Everyday | Noise Meter | `/tool/noise-meter` | Detect ambient noise level in decibels using microphone |
 | Everyday | Fuel Cost Calculator | `/tool/fuel-cost-calc` | Calculate vehicle fuel/electricity cost per kilometer |
 | Everyday | License Plate Simulator | `/tool/license-plate` | Generate simulated license plate numbers for testing and demo |
@@ -45,7 +49,12 @@ Search by name, English alias or Chinese keyword such as `时间戳`, `正则` o
 - Cron Parser supports five fields or six with seconds first. It defaults to Asia/Shanghai and accepts IANA time zones.
 - Regex Tester uses JavaScript syntax. Each run has a 1.5-second timeout and a 5,000-match limit.
 - JSON Diff ignores object key order. With array order ignored, a changed array is reported at its own path.
-- QR Code accepts image files and pasted screenshots. MD5 and SHA256 read local files in 1 MiB chunks.
+- QR Code reads files, pasted screenshots and a camera feed on request. It exports PNG and SVG. Camera access requires HTTPS or localhost and stops after a scan or on leaving the tab.
+- MD5 and SHA256 read local files in 1 MiB chunks.
+- JSON ↔ YAML converts a single document. CSV ↔ JSON accepts pasted spreadsheets, keeps imported cells as strings and escapes possible formulas by default on export.
+- Timestamp accepts signed seconds, milliseconds, microseconds and nanoseconds. Date input converts back to millisecond precision. Date Calculator counts weekdays without holiday adjustments.
+- Color Converter uses sRGB and composites transparent backgrounds over white.
+- Image Compress exports JPEG, PNG and WebP where supported. Quality and file size targets apply to JPEG and WebP. Batch ZIP downloads are generated locally. EXIF Info exports a single-frame PNG without the original metadata.
 
 ## Development
 
@@ -77,6 +86,7 @@ src/
   components/
     Layout/             # shared top navigation + responsive workspace
     ui/                 # Button, Input/Textarea, Card, ToolFields and FileDrop
+    ConversionEditor.tsx # file, paste, copy and download controls
     JsonViewer.tsx
     PageSkeleton.tsx    # Suspense fallback for lazy pages
   pages/

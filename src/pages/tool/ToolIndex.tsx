@@ -5,6 +5,7 @@ import {
   Clock3, Code2, Database, Diff, FileImage, FileText, Fingerprint, Gauge,
   Hash, ImageDown, KeyRound, Link2, QrCode, Search, ShieldCheck, Timer, Type, X,
   KeySquare, ListFilter, Regex, CalendarClock, GitCompare,
+  FileCode2, Table2, Palette, CalendarDays,
   type LucideIcon,
 } from 'lucide-react';
 import { toolData } from '@/data/toolData';
@@ -13,6 +14,10 @@ const ALL = 'All tools';
 const categories = [ALL, ...toolData.map(group => group.Name)];
 const total = toolData.reduce((sum, group) => sum + group.Data.length, 0);
 const icons: Record<string, LucideIcon> = {
+  'json-yaml': FileCode2,
+  'csv-json': Table2,
+  'color-converter': Palette,
+  'date-calculator': CalendarDays,
   'jwt-decoder': KeySquare,
   'base-converter': Binary,
   'text-utilities': ListFilter,

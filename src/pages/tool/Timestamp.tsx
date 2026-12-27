@@ -1,243 +1,163 @@
-import { useState, useEffect, useMemo } from 'react';
-import { Input } from '@/components/ui/Input';
-import { Textarea } from '@/components/ui/Input';
-import { CheckCircle2, AlertCircle, Clock } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { DateTime } from 'luxon';
+import { Input, Textarea } from '@/components/ui/Input';
+import { Output, Modes } from '@/components/ui/ToolFields';
+import { batchTimes, dateToEpoch, scales, timestampText, type Unit } from '@/lib/timestamp';
 
-export const Timestamp = () => {
-  const [currentTime, setCurrentTime] = useState('');
-  const [currentTimestampS, setCurrentTimestampS] = useState(0);
-  const [currentTimestampM, setCurrentTimestampM] = useState(0);
-  const [timestampInput, setTimestampInput] = useState('');
-  const [datetimeInput, setDatetimeInput] = useState('');
+const zones = [
+  'UTC',
+  'Asia/Shanghai',
+  'Asia/Tokyo',
+  'Asia/Kolkata',
+  'Europe/London',
+  'Europe/Berlin',
+  'America/New_York',
+  'America/Los_Angeles',
+  'Australia/Sydney',
+];
+const modes = ['Single', 'Batch timestamps', 'Batch dates'] as const;
 
+function CurrentTime() {
+  const [now, setNow] = useState<number>();
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setCurrentTime(now.toLocaleString('en-US'));
-      setCurrentTimestampS(Math.round(now.getTime() / 1000));
-      setCurrentTimestampM(now.getTime());
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-
+    const tick = () => setNow(Date.now());
+    tick();
+    const interval = setInterval(tick, 1000);
     return () => clearInterval(interval);
   }, []);
-
-  // 时间戳 → 时间转换
-  const timestampToTime = useMemo(() => {
-    if (!timestampInput.trim()) {
-      return { valid: true };
-    }
-
-    const ts = timestampInput.trim();
-    let timestamp: number;
-
-    // 判断是秒还是毫秒时间戳
-    if (ts.length === 13) {
-      timestamp = parseInt(ts);
-    } else if (ts.length === 10) {
-      timestamp = parseInt(ts) * 1000;
-    } else {
-      return { valid: false, error: 'Timestamp must be 10 (seconds) or 13 (milliseconds) digits' };
-    }
-
-    if (isNaN(timestamp)) {
-      return { valid: false, error: 'Invalid timestamp format' };
-    }
-
-    try {
-      const date = new Date(timestamp);
-      if (isNaN(date.getTime())) {
-        return { valid: false, error: 'Invalid timestamp value' };
-      }
-      return { valid: true, time: date.toLocaleString('en-US') };
-    } catch {
-      return { valid: false, error: 'Conversion failed' };
-    }
-  }, [timestampInput]);
-
-  // 时间 → 时间戳转换
-  const datetimeToTimestamp = useMemo(() => {
-    if (!datetimeInput.trim()) {
-      return { valid: true };
-    }
-
-    try {
-      const date = new Date(datetimeInput.trim());
-      if (isNaN(date.getTime())) {
-        return { valid: false, error: 'Invalid date format' };
-      }
-      const timestampS = Math.round(date.getTime() / 1000);
-      const timestampM = date.getTime();
-      return { valid: true, timestampS, timestampM };
-    } catch {
-      return { valid: false, error: 'Conversion failed' };
-    }
-  }, [datetimeInput]);
-
-  const displayTime = timestampToTime.valid ? timestampToTime.time : null;
-  const displayTimestampError = timestampToTime.valid ? null : (timestampToTime.error || 'Invalid timestamp');
-
-  const displayTimestampS = datetimeToTimestamp.valid ? datetimeToTimestamp.timestampS : null;
-  const displayTimestampM = datetimeToTimestamp.valid ? datetimeToTimestamp.timestampM : null;
-  const displayDatetimeError = datetimeToTimestamp.valid ? null : (datetimeToTimestamp.error || 'Invalid datetime');
-
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Timestamp Converter</h1>
-      </div>
-
-      {/* Current Time Display */}
-      <div className="bg-gray-50 rounded-lg border border-gray-200 p-6">
-        <div className="flex items-center gap-2 mb-4">
-          <Clock className="w-5 h-5 text-gray-600" />
-          <h2 className="text-lg font-semibold text-gray-700">Current Time</h2>
+    <div className="grid gap-4 rounded-xl border bg-white p-5 sm:grid-cols-3">
+      {Object.entries({
+        'Current local time': now ? DateTime.fromMillis(now).toFormat('yyyy-MM-dd HH:mm:ss') : '--:--:--',
+        Seconds: now ? Math.floor(now / 1000) : '—',
+        Milliseconds: now ?? '—',
+      }).map(([name, value]) => (
+        <div key={name}>
+          <div className="text-sm text-slate-500">{name}</div>
+          <div className="mt-1 font-mono text-lg font-semibold break-words">{value}</div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div>
-            <div className="text-sm text-gray-600 mb-1">Current Time</div>
-            <div className="text-lg font-mono font-semibold">{currentTime}</div>
-          </div>
-          <div>
-            <div className="text-sm text-gray-600 mb-1">Timestamp (seconds)</div>
-            <div className="text-lg font-mono font-semibold">{currentTimestampS}</div>
-          </div>
-          <div>
-            <div className="text-sm text-gray-600 mb-1">Timestamp (milliseconds)</div>
-            <div className="text-lg font-mono font-semibold">{currentTimestampM}</div>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Timestamp to Time */}
-        <div className="space-y-2 flex flex-col">
-          <div className="flex items-center justify-between">
-            <label className="block text-sm font-medium text-gray-700">
-              Timestamp → Time
-            </label>
-            {timestampInput && (
-              <div className="flex items-center gap-2">
-                {displayTimestampError ? (
-                  <span className="text-xs text-red-600 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    Invalid
-                  </span>
-                ) : (
-                  <span className="text-xs text-green-600 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    Valid
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-          <div className="flex-1 flex flex-col min-h-[300px]">
-            <Input
-              placeholder="Enter timestamp (10 or 13 digits)"
-              value={timestampInput}
-              onChange={(e) => setTimestampInput(e.target.value)}
-              className={`w-full font-mono text-sm ${
-                displayTimestampError ? 'border-red-300 focus-visible:ring-red-500' : ''
-              }`}
-            />
-            {displayTimestampError && (
-              <div className="text-xs text-red-600 bg-red-50 p-2 rounded border border-red-200 mt-2">
-                {displayTimestampError}
-              </div>
-            )}
-            <div className="mt-4 flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Converted Time
-              </label>
-              {displayTime ? (
-                <Textarea
-                  rows={8}
-                  value={displayTime}
-                  readOnly
-                  className="w-full font-mono text-sm bg-gray-50"
-                />
-              ) : (
-                <div className="w-full h-full bg-gray-50 rounded-lg border border-gray-200 flex items-center justify-center min-h-[150px]">
-                  <div className="text-gray-400 text-sm">Converted time will appear here...</div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Time to Timestamp */}
-        <div className="space-y-2 flex flex-col">
-          <div className="flex items-center justify-between">
-            <label className="block text-sm font-medium text-gray-700">
-              Time → Timestamp
-            </label>
-            {datetimeInput && (
-              <div className="flex items-center gap-2">
-                {displayDatetimeError ? (
-                  <span className="text-xs text-red-600 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    Invalid
-                  </span>
-                ) : (
-                  <span className="text-xs text-green-600 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    Valid
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-          <div className="flex-1 flex flex-col min-h-[300px]">
-            <Input
-              placeholder="Enter date/time (e.g., 2024-01-01 12:00:00)"
-              value={datetimeInput}
-              onChange={(e) => setDatetimeInput(e.target.value)}
-              className={`w-full font-mono text-sm ${
-                displayDatetimeError ? 'border-red-300 focus-visible:ring-red-500' : ''
-              }`}
-            />
-            {displayDatetimeError && (
-              <div className="text-xs text-red-600 bg-red-50 p-2 rounded border border-red-200 mt-2">
-                {displayDatetimeError}
-              </div>
-            )}
-            <div className="mt-4 flex-1">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                Converted Timestamps
-              </label>
-              {displayTimestampS !== null && displayTimestampM !== null ? (
-                <div className="space-y-2">
-                  <div>
-                    <div className="text-xs text-gray-600 mb-1">Seconds (10 digits)</div>
-                    <Textarea
-                      rows={3}
-                      value={displayTimestampS?.toString() || ''}
-                      readOnly
-                      className="w-full font-mono text-sm bg-gray-50"
-                    />
-                  </div>
-                  <div>
-                    <div className="text-xs text-gray-600 mb-1">Milliseconds (13 digits)</div>
-                    <Textarea
-                      rows={3}
-                      value={displayTimestampM?.toString() || ''}
-                      readOnly
-                      className="w-full font-mono text-sm bg-gray-50"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="w-full h-full bg-gray-50 rounded-lg border border-gray-200 flex items-center justify-center min-h-[150px]">
-                  <div className="text-gray-400 text-sm">Converted timestamps will appear here...</div>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
+      ))}
     </div>
   );
-};
+}
+
+export function Timestamp() {
+  const [mode, setMode] = useState<(typeof modes)[number]>('Single');
+  const [zone, setZone] = useState('local');
+  const [unit, setUnit] = useState<Unit>('Auto');
+  const [stamp, setStamp] = useState('');
+  const [date, setDate] = useState('');
+  const [batch, setBatch] = useState('');
+  const [batchDates, setBatchDates] = useState('');
+  const reverse = mode === 'Batch dates';
+  const text = reverse ? batchDates : batch;
+  const output = useMemo(
+    () => (mode === 'Single' ? '' : batchTimes(text, unit, zone, reverse)),
+    [mode, text, unit, zone, reverse],
+  );
+  const times = useMemo(() => {
+    if (!stamp.trim()) return '';
+    try {
+      return [...new Set([zone, 'UTC', 'Asia/Shanghai', 'America/New_York'])]
+        .map((z) => z + '\n' + timestampText(stamp, unit, z))
+        .join('\n\n');
+    } catch (e) {
+      return e instanceof Error ? e.message : 'Invalid timestamp';
+    }
+  }, [stamp, unit, zone]);
+  const epoch = useMemo(() => {
+    if (!date.trim()) return '';
+    try {
+      const ms = dateToEpoch(date, zone);
+      return (
+        'Seconds\n' +
+        Math.floor(ms / 1000) +
+        '\n\nMilliseconds\n' +
+        ms +
+        '\n\nUTC\n' +
+        new Date(ms).toISOString()
+      );
+    } catch (e) {
+      return e instanceof Error ? e.message : 'Invalid date';
+    }
+  }, [date, zone]);
+  return (
+    <div className="space-y-5">
+      <h1 className="text-3xl font-bold">Timestamp Converter</h1>
+      <CurrentTime />
+      <Modes names={modes} value={mode} onChange={setMode} />
+      <div className="flex flex-wrap items-center gap-4 text-sm">
+        <label className="flex flex-wrap items-center gap-2">
+          Time zone
+          <Input list="timezones" value={zone} onChange={(e) => setZone(e.target.value)} className="w-56" />
+        </label>
+        <datalist id="timezones">
+          {['local', ...zones].map((z) => (
+            <option key={z}>{z}</option>
+          ))}
+        </datalist>
+        {!reverse && (
+          <label>
+            Timestamp unit{' '}
+            <select
+              value={unit}
+              onChange={(e) => setUnit(e.target.value as Unit)}
+              className="ml-1 h-10 rounded-md border bg-white px-2"
+            >
+              {['Auto', ...Object.keys(scales)].map((u) => (
+                <option key={u}>{u}</option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+      <p className="text-sm text-slate-500">
+        {reverse
+          ? 'Dates use the selected zone unless an offset is included. Output precision is milliseconds.'
+          : 'Auto uses the digit count (up to 10, 13, 16 or 19). Choose a unit for dates near 1970.'}
+      </p>
+      {mode === 'Single' ? (
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className="space-y-4">
+            <label className="block text-sm font-medium">
+              Timestamp → Time
+              <Input
+                className="mt-2 font-mono"
+                placeholder="1704067200000"
+                value={stamp}
+                onChange={(e) => setStamp(e.target.value)}
+              />
+            </label>
+            <Output title="Converted time" value={times} rows={11} />
+          </div>
+          <div className="space-y-4">
+            <label className="block text-sm font-medium">
+              Time → Timestamp
+              <Input
+                className="mt-2 font-mono"
+                placeholder="2024-01-01 12:00:00"
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
+            </label>
+            <Output title="Converted timestamps" value={epoch} rows={11} />
+          </div>
+        </div>
+      ) : (
+        <div className="grid gap-5 lg:grid-cols-2">
+          <label className="block text-sm font-medium">
+            <span className="flex h-7 items-center">{reverse ? 'Dates' : 'Timestamps'} · one per line</span>
+            <Textarea
+              className="mt-2 font-mono"
+              rows={16}
+              value={text}
+              onChange={(e) => (reverse ? setBatchDates : setBatch)(e.target.value)}
+              placeholder={reverse ? '2024-01-01 00:00:00' : '1704067200000'}
+            />
+          </label>
+          <Output title={reverse ? 'Milliseconds' : 'Dates and times'} value={output} rows={16} />
+        </div>
+      )}
+    </div>
+  );
+}

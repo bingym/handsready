@@ -38,7 +38,7 @@ src/
   ssr.tsx               # build-time route renderer and per-route SEO metadata
   components/Layout/    # responsive AppLayout (top navigation + main Outlet)
   components/ui/        # Button, Input/Textarea, Card, ToolFields and FileDrop
-  components/           # shared HashTool, FileChecksum, QrReader and JsonViewer
+  components/           # ConversionEditor, HashTool, FileChecksum, QrCamera, QrReader and JsonViewer
   pages/tool/           # one .tsx per tool + ToolIndex.tsx (search + category tabs)
   pages/NotFound.tsx    # missing route, including static 404.html
   data/toolData.ts      # grouped registry and English/Chinese search keywords
@@ -51,6 +51,7 @@ scripts/
   prerender.mjs         # route HTML, sitemap.xml and robots.txt
 tests/
   tools.test.mjs        # tool logic and route coverage
+  converters.test.mjs   # format conversions, dates, colors, image sizing
 TODO.md                 # release checklist and backlog
 ```
 
@@ -74,7 +75,11 @@ Path alias: `@` -> `src/` (see `vite.config.ts`).
 - Number Base Converter uses BigInt. Text Utilities preserves string identifiers.
 - Cron Parser uses five fields or six with seconds first. Import the browser-safe parser subpath to avoid Node file APIs.
 - Regex Tester runs in a disposable worker with a timeout. MD5 and SHA256 share a file worker that reads 1 MiB at a time.
-- URL parsing lives in URL Encode/Decode. QR image decoding loads jsQR on demand inside QR Code.
+- URL parsing lives in URL Encode/Decode. QR Code supports PNG and SVG export. Load jsQR on demand for files or camera frames and stop camera tracks when scanning ends.
+- JSON ↔ YAML and CSV ↔ JSON share ConversionEditor. Preserve numeric precision and keep spreadsheet cells as text on import.
+- Date Calculator counts calendar days in UTC. Timestamp uses Luxon zones and BigInt for submillisecond inputs. Avoid machine-local time in prerendered HTML.
+- Color Converter composites foreground and background over white before contrast checks.
+- Image Compress processes batches sequentially and loads fflate only for ZIP export. EXIF Info shares the canvas encoder to export a full-size PNG without the original metadata.
 
 ## Conventions
 

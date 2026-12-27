@@ -33,6 +33,10 @@ import { TextUtilities } from './pages/tool/TextUtilities';
 import { RegexTester } from './pages/tool/RegexTester';
 import { CronParser } from './pages/tool/CronParser';
 import { JsonDiff } from './pages/tool/JsonDiff';
+import { JsonYaml } from './pages/tool/JsonYaml';
+import { CsvJson } from './pages/tool/CsvJson';
+import { ColorConverter } from './pages/tool/ColorConverter';
+import { DateCalculator } from './pages/tool/DateCalculator';
 import { toolData } from './data/toolData';
 
 export const renderRoute = (url: string) => renderToString(
@@ -56,6 +60,10 @@ export const renderRoute = (url: string) => renderToString(
         <Route path="tool/regex-tester" element={<RegexTester />} />
         <Route path="tool/cron-parser" element={<CronParser />} />
         <Route path="tool/json-diff" element={<JsonDiff />} />
+        <Route path="tool/json-yaml" element={<JsonYaml />} />
+        <Route path="tool/csv-json" element={<CsvJson />} />
+        <Route path="tool/color-converter" element={<ColorConverter />} />
+        <Route path="tool/date-calculator" element={<DateCalculator />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

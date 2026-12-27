@@ -40,6 +40,10 @@ const TextUtilities = lazy(() => import('./pages/tool/TextUtilities').then(m => 
 const RegexTester = lazy(() => import('./pages/tool/RegexTester').then(m => ({ default: m.RegexTester })));
 const CronParser = lazy(() => import('./pages/tool/CronParser').then(m => ({ default: m.CronParser })));
 const JsonDiff = lazy(() => import('./pages/tool/JsonDiff').then(m => ({ default: m.JsonDiff })));
+const JsonYaml = lazy(() => import('./pages/tool/JsonYaml').then(m => ({ default: m.JsonYaml })));
+const CsvJson = lazy(() => import('./pages/tool/CsvJson').then(m => ({ default: m.CsvJson })));
+const ColorConverter = lazy(() => import('./pages/tool/ColorConverter').then(m => ({ default: m.ColorConverter })));
+const DateCalculator = lazy(() => import('./pages/tool/DateCalculator').then(m => ({ default: m.DateCalculator })));
 
 function App() {
   return (
@@ -80,6 +84,10 @@ function App() {
           <Route path="tool/regex-tester" element={<Lazy><RegexTester /></Lazy>} />
           <Route path="tool/cron-parser" element={<Lazy><CronParser /></Lazy>} />
           <Route path="tool/json-diff" element={<Lazy><JsonDiff /></Lazy>} />
+          <Route path="tool/json-yaml" element={<Lazy><JsonYaml /></Lazy>} />
+          <Route path="tool/csv-json" element={<Lazy><CsvJson /></Lazy>} />
+          <Route path="tool/color-converter" element={<Lazy><ColorConverter /></Lazy>} />
+          <Route path="tool/date-calculator" element={<Lazy><DateCalculator /></Lazy>} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

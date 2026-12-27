@@ -6,9 +6,11 @@ export const toolData: FuncGroup[] = [
     Data: [
       { Name: 'JSON Formatter', Path: '/tool/json-format', Description: 'Format, validate, escape and unescape JSON without losing large integers', Keywords: ['JSON格式化', '校验', '美化', '压缩', '转义', '反转义', 'escape', 'unescape', 'minify'] },
       { Name: 'JSON Diff', Path: '/tool/json-diff', Description: 'Compare JSON structures and inspect changes by path', Keywords: ['JSON对比', '比较', '差异', '结构对比'] },
+      { Name: 'JSON ↔ YAML', Path: '/tool/json-yaml', Description: 'Convert JSON and YAML configuration files in either direction', Keywords: ['配置文件', '格式转换', 'yml'] },
+      { Name: 'CSV ↔ JSON', Path: '/tool/csv-json', Description: 'Convert CSV, TSV and spreadsheet rows to or from JSON', Keywords: ['表格转换', '电子表格', 'Excel', 'Sheets', '逗号分隔'] },
       { Name: 'SQL Formatter', Path: '/tool/sql-format', Description: 'Format SQL queries with dialect support', Keywords: ['SQL格式化', '数据库', '查询', '美化'] },
       { Name: 'Regex Tester', Path: '/tool/regex-tester', Description: 'Test JavaScript patterns, inspect groups and preview replacements', Keywords: ['正则表达式测试', '匹配', '提取', '替换', 'regexp'] },
-      { Name: 'Timestamp', Path: '/tool/timestamp', Description: 'Convert between timestamps and datetime', Keywords: ['时间戳', '时间转换', '日期', 'unix', 'epoch', 'datetime'] },
+      { Name: 'Timestamp', Path: '/tool/timestamp', Description: 'Convert timestamps and dates in batches across time zones', Keywords: ['批量转换', '时区', '微秒', '纳秒', '时间戳', '时间转换', '日期', 'unix', 'epoch', 'datetime'] },
       { Name: 'Cron Parser', Path: '/tool/cron-parser', Description: 'Explain cron schedules and preview runs by time zone', Keywords: ['定时任务', '表达式解析', '执行时间', '时区', 'crontab'] },
       { Name: 'UUID', Path: '/tool/uuid', Description: 'Generate UUID v4 in various formats', Keywords: ['唯一标识符', '随机ID', 'guid'] },
       { Name: 'JWT Decoder', Path: '/tool/jwt-decoder', Description: 'Inspect JWT headers, payloads and expiration times', Keywords: ['令牌解析', '登录', '过期时间', 'token', 'bearer'] },
@@ -41,15 +43,17 @@ export const toolData: FuncGroup[] = [
   {
     Name: 'Images',
     Data: [
-      { Name: 'EXIF Info', Path: '/tool/exif-info', Description: 'Extract EXIF metadata from images', Keywords: ['照片信息', '图片元数据', '相机'] },
-      { Name: 'Image Compress', Path: '/tool/image-compress', Description: 'Compress images with quality control', Keywords: ['图片压缩', '照片压缩', '图片缩放', 'resize'] },
-      { Name: 'QR Code', Path: '/tool/qrcode', Description: 'Generate QR codes or read them from images and screenshots', Keywords: ['二维码识别', '二维码生成', '扫码', '截图', 'scan', 'reader', 'decode'] },
+      { Name: 'EXIF Info', Path: '/tool/exif-info', Description: 'Inspect photo metadata and export a PNG without EXIF', Keywords: ['移除', '清除', '隐私', 'GPS', 'remove', 'strip', '照片信息', '图片元数据', '相机'] },
+      { Name: 'Image Compress', Path: '/tool/image-compress', Description: 'Resize, convert and compress images in batches', Keywords: ['格式转换', '批量压缩', 'WebP', 'JPG', 'PNG', 'ZIP', '图片压缩', '照片压缩', '图片缩放', 'resize'] },
+      { Name: 'Color Converter', Path: '/tool/color-converter', Description: 'Convert CSS colors and check text contrast against a background', Keywords: ['颜色转换', '色值', '取色', '对比度', 'hex', 'rgb', 'hsl', 'hsv', 'oklch', 'WCAG'] },
+      { Name: 'QR Code', Path: '/tool/qrcode', Description: 'Generate PNG or SVG codes and scan images or a camera feed', Keywords: ['相机', '摄像头', 'SVG', '二维码识别', '二维码生成', '扫码', '截图', 'scan', 'reader', 'decode'] },
     ],
   },
   {
     Name: 'Everyday',
     Data: [
       { Name: 'Beijing Time', Path: '/tool/beijing-time', Description: 'Show the current Beijing time (UTC+8) with second and millisecond precision', Keywords: ['北京时间', '时钟', '校时'] },
+      { Name: 'Date Calculator', Path: '/tool/date-calculator', Description: 'Count days and weekdays or add and subtract calendar dates', Keywords: ['日期计算', '日期加减', '日期差', '天数', '工作日', '间隔'] },
       { Name: 'Noise Meter', Path: '/tool/noise-meter', Description: 'Detect ambient noise level in decibels using microphone', Keywords: ['噪音计', '噪声', '分贝', '麦克风'] },
       { Name: 'Fuel Cost Calculator', Path: '/tool/fuel-cost-calc', Description: 'Calculate vehicle fuel/electricity cost per kilometer', Keywords: ['油费', '油耗', '电费', '电耗', '成本计算'] },
       { Name: 'License Plate Simulator', Path: '/tool/license-plate', Description: 'Generate simulated license plate numbers for testing and demo', Keywords: ['车牌模拟器', '车牌生成'] },

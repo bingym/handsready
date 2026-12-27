@@ -17,13 +17,13 @@
 
 ## Second release
 
-- [ ] JSON ↔ YAML
-- [ ] CSV ↔ JSON with spreadsheet paste and table preview
-- [ ] Color converter and contrast checker
-- [ ] Date calculator
-- [ ] Multi-zone and batch timestamp conversion
-- [ ] Camera QR scanning and SVG export
-- [ ] Image conversion, batch compression and EXIF removal
+- [x] JSON ↔ YAML
+- [x] CSV ↔ JSON with spreadsheet paste and table preview
+- [x] Color converter and contrast checker
+- [x] Date calculator
+- [x] Multi-zone and batch timestamp conversion
+- [x] Camera QR scanning and SVG export
+- [x] Image conversion, batch compression and EXIF removal
 
 ## Later
 

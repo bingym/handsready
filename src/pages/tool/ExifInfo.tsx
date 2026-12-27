@@ -1,8 +1,10 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Input';
 import { Upload, Image as ImageIcon, Copy, X } from 'lucide-react';
 import { toast } from '@/lib/toast';
+import { encodeImage, outputName } from '@/lib/images';
+import { download } from '@/lib/download';
 import exifr from 'exifr';
 
 export const ExifInfo = () => {
@@ -14,12 +16,36 @@ export const ExifInfo = () => {
   const dragCounterRef = useRef(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const request = useRef(0);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+  }, [previewUrl]);
+
+  const removeExif = async () => {
+    if (!file) return;
+    const id = request.current;
+    setSaving(true);
+    try {
+      const png = await encodeImage(file, {
+        format: 'image/png', width: Infinity, height: Infinity, quality: 100, targetKB: 0,
+      });
+      if (id === request.current) download(png, 'clean-' + outputName(file.name, png.type));
+    } catch {
+      toast.error('Cannot export this image. Try a smaller JPEG or PNG.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const processFile = async (selectedFile: File) => {
     if (!selectedFile.type.startsWith('image/')) {
       toast.error('Please select an image file');
       return;
     }
 
+    const id = ++request.current;
+    setExifData(null);
     setLoading(true);
     setFile(selectedFile);
 
@@ -42,6 +68,7 @@ export const ExifInfo = () => {
         reviveValues: true,
       });
 
+      if (id !== request.current) return;
       if (exif && Object.keys(exif).length > 0) {
         setExifData(exif);
         toast.success('EXIF data extracted successfully');
@@ -50,11 +77,12 @@ export const ExifInfo = () => {
         toast.info('No EXIF data found');
       }
     } catch (error) {
+      if (id !== request.current) return;
       console.error('EXIF extraction error:', error);
       setExifData({ error: 'Failed to extract EXIF data' });
       toast.error('Failed to extract EXIF data');
     } finally {
-      setLoading(false);
+      if (id === request.current) setLoading(false);
     }
   };
 
@@ -106,9 +134,8 @@ export const ExifInfo = () => {
   };
 
   const handleClear = () => {
-    if (previewUrl) {
-      URL.revokeObjectURL(previewUrl);
-    }
+    request.current++;
+    setLoading(false);
     setFile(null);
     setPreviewUrl('');
     setExifData(null);
@@ -150,6 +177,9 @@ export const ExifInfo = () => {
             Upload Image
           </Button>
         </label>
+        {file && <Button variant="primary" onClick={removeExif} disabled={saving}>
+          {saving ? 'Exporting…' : 'Download PNG without EXIF'}
+        </Button>}
         {file && (
           <Button
             variant="outline"
@@ -163,6 +193,7 @@ export const ExifInfo = () => {
         )}
       </div>
 
+      {file && <p className="text-sm text-slate-500">The downloaded copy contains only rendered pixels in a single PNG frame. This removes embedded camera and GPS data. Your original stays unchanged.</p>}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Input - Image Preview */}
         <div className="space-y-2 flex flex-col">
@@ -171,7 +202,7 @@ export const ExifInfo = () => {
               Image Preview
             </label>
             {file && (
-              <div className="text-xs text-gray-600">
+              <div className="min-w-0 break-all text-xs text-gray-600">
                 {file.name}
               </div>
             )}

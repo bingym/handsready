@@ -1,4 +1,6 @@
 import { Modes } from '@/components/ui/ToolFields';
+import { QrCamera } from '@/components/QrCamera';
+import { download } from '@/lib/download';
 import { QrReader } from '@/components/QrReader';
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
@@ -8,7 +10,7 @@ import QRCode from 'qrcode';
 import { toast } from '@/lib/toast';
 
 export const Qrcode = () => {
-  const [mode, setMode] = useState<'Generate' | 'Read image'>('Generate');
+  const [mode, setMode] = useState<'Generate' | 'Read image' | 'Camera'>('Generate');
   const [content, setContent] = useState('');
   const [qrCodeUrl, setQrCodeUrl] = useState('');
 
@@ -47,6 +49,15 @@ export const Qrcode = () => {
     toast.success('QR code downloaded');
   };
 
+  const saveSvg = async () => {
+    try {
+      const svg = await QRCode.toString(content, { type: 'svg', margin: 4 });
+      download(new Blob([svg], { type: 'image/svg+xml' }), 'qrcode.svg');
+    } catch {
+      toast.error('Could not export SVG');
+    }
+  };
+
   const handleClear = () => {
     setContent('');
     setQrCodeUrl('');
@@ -55,8 +66,14 @@ export const Qrcode = () => {
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-bold">QR Code</h1>
-      <Modes<'Generate' | 'Read image'> names={['Generate', 'Read image']} value={mode} onChange={setMode} />
-      {mode === 'Read image' ? (
+      <Modes<'Generate' | 'Read image' | 'Camera'>
+        names={['Generate', 'Read image', 'Camera']}
+        value={mode}
+        onChange={setMode}
+      />
+      {mode === 'Camera' ? (
+        <QrCamera />
+      ) : mode === 'Read image' ? (
         <QrReader />
       ) : (
         <>
@@ -83,8 +100,9 @@ export const Qrcode = () => {
                 <>
                   <Button onClick={handleDownload} variant="outline" className="flex items-center gap-2">
                     <Download className="w-4 h-4" />
-                    Download
+                    Download PNG
                   </Button>
+                  <Button onClick={saveSvg}>Download SVG</Button>
                   <Button onClick={handleClear} variant="outline" className="flex items-center gap-2">
                     <X className="w-4 h-4" />
                     Clear
