@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import { Button } from './Button';
 
-export function FileDrop({ onFile, images = false }: { onFile: (file: File) => void; images?: boolean }) {
+export function FileDrop({
+  onFile,
+  images = false,
+  hint,
+}: {
+  hint?: string;
+  onFile: (file: File) => void;
+  images?: boolean;
+}) {
   const input = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   useEffect(() => {
@@ -47,9 +55,10 @@ export function FileDrop({ onFile, images = false }: { onFile: (file: File) => v
         }}
       />
       <Upload className="size-6" />
-      {images
-        ? 'Drop a QR image or paste a screenshot'
-        : 'Drop a file here to calculate its checksum locally'}
+      {hint ??
+        (images
+          ? 'Drop a QR image or paste a screenshot'
+          : 'Drop a file here to calculate its checksum locally')}
       <Button onClick={() => input.current?.click()}>{images ? 'Choose image' : 'Choose file'}</Button>
       {drag && (
         <div className="absolute inset-0 grid place-items-center rounded-xl bg-slate-100">Drop here</div>

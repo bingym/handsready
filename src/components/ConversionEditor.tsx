@@ -7,6 +7,7 @@ import { download } from '@/lib/download';
 
 type Props = {
   from: string;
+  filename?: string;
   to: string;
   input: string;
   output?: string;
@@ -14,7 +15,7 @@ type Props = {
   onInput: (s: string) => void;
   example: string;
 };
-export function ConversionEditor({ from, to, input, output = '', error, onInput, example }: Props) {
+export function ConversionEditor({ from, to, filename, input, output = '', error, onInput, example }: Props) {
   const picker = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   const request = useRef(0);
@@ -45,7 +46,15 @@ export function ConversionEditor({ from, to, input, output = '', error, onInput,
           type="file"
           hidden
           ref={picker}
-          accept={from === 'CSV' ? '.csv,.tsv,.txt' : from === 'YAML' ? '.yaml,.yml' : '.json,.txt'}
+          accept={
+            from === 'cURL'
+              ? '.txt,.sh,.curl'
+              : from === 'CSV'
+                ? '.csv,.tsv,.txt'
+                : from === 'YAML'
+                  ? '.yaml,.yml'
+                  : '.json,.txt'
+          }
           onChange={(e) => {
             read(e.target.files?.[0]);
             e.target.value = '';
@@ -65,7 +74,7 @@ export function ConversionEditor({ from, to, input, output = '', error, onInput,
               new Blob([to === 'CSV' || to === 'TSV' ? '\uFEFF' : '', output], {
                 type: 'text/plain;charset=utf-8',
               }),
-              'converted.' + to.toLowerCase(),
+              filename ?? 'converted.' + to.toLowerCase(),
             )
           }
         >

@@ -25,12 +25,12 @@
 - [x] Camera QR scanning and SVG export
 - [x] Image conversion, batch compression and EXIF removal
 
-## Later
+## Third release
 
-- [ ] JSON to TypeScript, Go and Java
-- [ ] JSONPath queries and table view
-- [ ] cURL to code
-- [ ] Local log viewer
-- [ ] Data masking with a review step
-- [ ] Configurable Snowflake ID parser
-- [ ] Favorites, recent tools and keyboard navigation
+- [x] JSON to TypeScript, Go and Java
+- [x] JSONPath queries and table view
+- [x] cURL to code
+- [x] Local log viewer
+- [x] Data masking with a review step
+- [x] Configurable Snowflake ID parser
+- [x] Favorites, recent tools and keyboard navigation

@@ -44,6 +44,12 @@ const JsonYaml = lazy(() => import('./pages/tool/JsonYaml').then(m => ({ default
 const CsvJson = lazy(() => import('./pages/tool/CsvJson').then(m => ({ default: m.CsvJson })));
 const ColorConverter = lazy(() => import('./pages/tool/ColorConverter').then(m => ({ default: m.ColorConverter })));
 const DateCalculator = lazy(() => import('./pages/tool/DateCalculator').then(m => ({ default: m.DateCalculator })));
+const JsonTypes = lazy(() => import('./pages/tool/JsonTypes').then(m => ({ default: m.JsonTypes })));
+const JsonPath = lazy(() => import('./pages/tool/JsonPath').then(m => ({ default: m.JsonPath })));
+const CurlConverter = lazy(() => import('./pages/tool/CurlConverter').then(m => ({ default: m.CurlConverter })));
+const LogViewer = lazy(() => import('./pages/tool/LogViewer').then(m => ({ default: m.LogViewer })));
+const DataMasking = lazy(() => import('./pages/tool/DataMasking').then(m => ({ default: m.DataMasking })));
+const Snowflake = lazy(() => import('./pages/tool/Snowflake').then(m => ({ default: m.Snowflake })));
 
 function App() {
   return (
@@ -88,6 +94,12 @@ function App() {
           <Route path="tool/csv-json" element={<Lazy><CsvJson /></Lazy>} />
           <Route path="tool/color-converter" element={<Lazy><ColorConverter /></Lazy>} />
           <Route path="tool/date-calculator" element={<Lazy><DateCalculator /></Lazy>} />
+          <Route path="tool/json-types" element={<Lazy><JsonTypes /></Lazy>} />
+          <Route path="tool/json-path" element={<Lazy><JsonPath /></Lazy>} />
+          <Route path="tool/curl-converter" element={<Lazy><CurlConverter /></Lazy>} />
+          <Route path="tool/log-viewer" element={<Lazy><LogViewer /></Lazy>} />
+          <Route path="tool/data-masking" element={<Lazy><DataMasking /></Lazy>} />
+          <Route path="tool/snowflake" element={<Lazy><Snowflake /></Lazy>} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

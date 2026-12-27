@@ -36,14 +36,14 @@ Always verify with `pnpm run build` after changing code.
 src/
   App.tsx               # all routes, all pages lazy-loaded via Suspense + PageSkeleton
   ssr.tsx               # build-time route renderer and per-route SEO metadata
-  components/Layout/    # responsive AppLayout (top navigation + main Outlet)
+  components/Layout/    # AppLayout, QuickSearch dialog and main Outlet
   components/ui/        # Button, Input/Textarea, Card, ToolFields and FileDrop
   components/           # ConversionEditor, HashTool, FileChecksum, QrCamera, QrReader and JsonViewer
   pages/tool/           # one .tsx per tool + ToolIndex.tsx (search + category tabs)
   pages/NotFound.tsx    # missing route, including static 404.html
   data/toolData.ts      # grouped registry and English/Chinese search keywords
   lib/                  # pure tool logic and toast.ts (Sonner)
-  workers/              # browser workers for regex and incremental checksums
+  workers/              # browser workers for regex, checksums, JSONPath, logs and masking
   types/                # registry types and browser subpath declarations
 worker/
   index.ts              # /api/time only, all other paths forwarded to static assets
@@ -52,6 +52,7 @@ scripts/
 tests/
   tools.test.mjs        # tool logic and route coverage
   converters.test.mjs   # format conversions, dates, colors, image sizing
+  developer.test.mjs    # code generators, query, logs, masking, IDs, navigation
 TODO.md                 # release checklist and backlog
 ```
 
@@ -69,6 +70,12 @@ Path alias: `@` -> `src/` (see `vite.config.ts`).
 5. Run `pnpm test`, `pnpm lint` and `pnpm run build`.
 
 ## Tool notes
+
+- JSON to Types and cURL to Code generate source text locally. Never execute pasted commands or send requests.
+- JSONPath Tester runs RFC 9535 queries in a timed worker. Resolve result paths against lossless JSON for export.
+- Log Viewer reads UTF-8 streams and pages through matches in a worker. Data Masking requires a fresh review after edits.
+- Snowflake ID Parser uses BigInt with configurable timestamp, datacenter, worker and sequence widths.
+- ToolIndex and QuickSearch share search and navigation state via `lib/toolNavigation.ts`. Only store registered favorite and recent tool paths. Keep pasted data and file contents out of storage.
 
 - JWT Decoder only inspects unverified claims. Keep tokens, file contents and pasted data local.
 - JSON Formatter and JSON Diff use `lossless-json`. Preserve exact numeric literals on export.

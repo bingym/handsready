@@ -37,6 +37,12 @@ import { JsonYaml } from './pages/tool/JsonYaml';
 import { CsvJson } from './pages/tool/CsvJson';
 import { ColorConverter } from './pages/tool/ColorConverter';
 import { DateCalculator } from './pages/tool/DateCalculator';
+import { JsonTypes } from './pages/tool/JsonTypes';
+import { JsonPath } from './pages/tool/JsonPath';
+import { CurlConverter } from './pages/tool/CurlConverter';
+import { LogViewer } from './pages/tool/LogViewer';
+import { DataMasking } from './pages/tool/DataMasking';
+import { Snowflake } from './pages/tool/Snowflake';
 import { toolData } from './data/toolData';
 
 export const renderRoute = (url: string) => renderToString(
@@ -64,6 +70,12 @@ export const renderRoute = (url: string) => renderToString(
         <Route path="tool/csv-json" element={<CsvJson />} />
         <Route path="tool/color-converter" element={<ColorConverter />} />
         <Route path="tool/date-calculator" element={<DateCalculator />} />
+        <Route path="tool/json-types" element={<JsonTypes />} />
+        <Route path="tool/json-path" element={<JsonPath />} />
+        <Route path="tool/curl-converter" element={<CurlConverter />} />
+        <Route path="tool/log-viewer" element={<LogViewer />} />
+        <Route path="tool/data-masking" element={<DataMasking />} />
+        <Route path="tool/snowflake" element={<Snowflake />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
